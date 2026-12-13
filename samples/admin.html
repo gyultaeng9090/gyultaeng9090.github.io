@@ -116,11 +116,15 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);height:40px;padding:1px 20px 0;border-radius:12px;display:none;align-items:center;justify-content:center;background:rgba(46,43,54,.85);color:#fff;font-weight:700;font-size:13px;line-height:1;z-index:20}
 .toast.on{display:flex}
 @media (max-width:860px){
+  .top{flex-wrap:wrap}.top h1{width:100%;margin:0 0 4px}.top h1 small{display:none}.state{margin-right:auto}
+  .side,.right{min-width:0}
+  .selbar .sb-t{width:100%}
   body{overflow:auto}
-  #main{height:auto;display:none;grid-template-columns:1fr;padding:16px}
+  #main{height:auto;display:none;grid-template-columns:minmax(0,1fr);padding:16px}
   .side,.gwrap{overflow:visible}
-  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (max-width:540px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
