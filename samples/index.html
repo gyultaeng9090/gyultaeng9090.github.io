@@ -240,6 +240,14 @@ body.halloween:after{content:'';position:fixed;inset:0;pointer-events:none;
 const $=s=>document.querySelector(s);
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const THEMES=['dark','pepero','halloween'];
+const OWNER=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]:'gyultaeng9780',REPO=OWNER+'.github.io';
+const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/samples/';
+const setImg=(img,path)=>{delete img.dataset.f;img.src=path;img.onerror=()=>{if(!img.dataset.f&&!/^https?:/.test(path)){img.dataset.f=1;img.src=RAW+path}}};
+async function getData(){
+  try{const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/samples/data.json?ref=main&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return await r.json()}catch(e){}
+  try{const r=await fetch(RAW+'data.json?t='+Date.now());if(r.ok)return await r.json()}catch(e){}
+  return await (await fetch('data.json?t='+Date.now())).json();
+}
 let cat=null,all=[],tagSel='',sec='all',lbList=[],cur=0;
 const kindOf=i=>i.kind==='header'?'header':'normal';
 async function load(){
@@ -247,14 +255,14 @@ async function load(){
   const app=$('#app');
   if(!key){app.innerHTML='<div class="msg">받으신 샘플 링크로 들어와 주세요.</div>';return}
   let data;
-  try{data=await (await fetch('data.json?t='+Date.now())).json()}catch(e){app.innerHTML='<div class="msg">샘플을 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>';return}
+  try{data=await getData()}catch(e){app.innerHTML='<div class="msg">샘플을 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>';return}
   cat=(data.categories||[]).find(c=>c.key===key);
   if(!cat){app.innerHTML='<div class="msg">링크를 다시 확인해 주세요.</div>';return}
   THEMES.forEach(t=>document.body.classList.toggle(t,cat.theme===t));document.body.classList.toggle('split',!!cat.split);
   document.title=(cat.name||'')+' 커미션 샘플 · 귤탱';
   all=(data.items||[]).filter(i=>i.cat===cat.id).sort((a,b)=>a.order-b.order);
   const wrap=el('div','wrap'),aside=el('aside');
-  if(cat.cover){const cv=el('img','cover');cv.src=cat.coverThumb||cat.cover;cv.alt='';cv.onclick=()=>openLb([{src:cat.cover,title:cat.name,desc:cat.desc}],0,true);aside.append(cv)}
+  if(cat.cover){const cv=el('img','cover');setImg(cv,cat.coverThumb||cat.cover);cv.alt='';cv.onclick=()=>openLb([{src:cat.cover,title:cat.name,desc:cat.desc}],0,true);aside.append(cv)}
   aside.append(el('div','logo','@UuuuUuuu9090'));
   aside.append(el('span','badge'+(cat.open?'':' off'),cat.open?'신청 가능':'신청 마감'));
   const h=el('h1');
@@ -282,7 +290,7 @@ function grid(list,wide,cols){
   if(!list.length)g.append(el('div','empty','샘플을 준비 중이에요.'));
   list.forEach((it,i)=>{
     const b=el('button','card');b.type='button';
-    const t=el('div','thumb'+(wide?' wide':'')),img=el('img');img.src=it.thumb||it.src;img.decoding='async';img.alt=it.title||'';img.loading='lazy';
+    const t=el('div','thumb'+(wide?' wide':'')),img=el('img');setImg(img,it.thumb||it.src);img.decoding='async';img.alt=it.title||'';img.loading='lazy';
     img.style.objectPosition=(it.fx??50)+'% '+(it.fy??50)+'%';
     t.append(img);b.append(t);
     if(it.title)b.append(el('div','cap',it.title));
@@ -302,14 +310,14 @@ function drawBody(){
   body.append(hv);
 }
 function openLb(list,i,single){lbList=list;cur=(i+list.length)%list.length;const it=list[cur];const wide=kindOf(it)==='header';
-  $('#lbi').src=it.src;$('#lbi').alt=it.title||'';
+  setImg($('#lbi'),it.src);$('#lbi').alt=it.title||'';
   $('#lbn').textContent=single?'대표 이미지':(wide?'헤더 ':'')+String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
   $('#lbt').textContent=it.title||'';$('#lbd').textContent=it.desc||'';
   const c=$('#lbc');c.replaceChildren();(it.tags||[]).forEach(t=>c.append(el('span','chip',t)));c.style.display=(it.tags||[]).length?'':'none';
   const s=$('#lbs');s.replaceChildren();s.className='th'+(wide?' wide':'');
   $('#lbl').style.display=s.style.display=list.length>1?'':'none';
   $('#lbp').style.display=$('#lbr').style.display=list.length>1?'':'none';
-  list.forEach((x,j)=>{const m=el('img',j===cur?'on':'');m.src=x.thumb||x.src;m.loading='lazy';m.alt='';m.style.objectPosition=(x.fx??50)+'% '+(x.fy??50)+'%';m.onclick=()=>openLb(list,j);s.append(m)});
+  list.forEach((x,j)=>{const m=el('img',j===cur?'on':'');setImg(m,x.thumb||x.src);m.loading='lazy';m.alt='';m.style.objectPosition=(x.fx??50)+'% '+(x.fy??50)+'%';m.onclick=()=>openLb(list,j);s.append(m)});
   const on=s.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'});
   $('#lb').classList.add('on')}
 const closeLb=()=>$('#lb').classList.remove('on');
