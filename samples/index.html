@@ -254,7 +254,7 @@ async function load(){
   document.title=(cat.name||'')+' 커미션 샘플 · 귤탱';
   all=(data.items||[]).filter(i=>i.cat===cat.id).sort((a,b)=>a.order-b.order);
   const wrap=el('div','wrap'),aside=el('aside');
-  if(cat.cover){const cv=el('img','cover');cv.src=cat.cover;cv.alt='';cv.onclick=()=>openLb([{src:cat.cover,title:cat.name,desc:cat.desc}],0,true);aside.append(cv)}
+  if(cat.cover){const cv=el('img','cover');cv.src=cat.coverThumb||cat.cover;cv.alt='';cv.onclick=()=>openLb([{src:cat.cover,title:cat.name,desc:cat.desc}],0,true);aside.append(cv)}
   aside.append(el('div','logo','@UuuuUuuu9090'));
   aside.append(el('span','badge'+(cat.open?'':' off'),cat.open?'신청 가능':'신청 마감'));
   const h=el('h1');
@@ -282,7 +282,7 @@ function grid(list,wide,cols){
   if(!list.length)g.append(el('div','empty','샘플을 준비 중이에요.'));
   list.forEach((it,i)=>{
     const b=el('button','card');b.type='button';
-    const t=el('div','thumb'+(wide?' wide':'')),img=el('img');img.src=it.src;img.alt=it.title||'';img.loading='lazy';
+    const t=el('div','thumb'+(wide?' wide':'')),img=el('img');img.src=it.thumb||it.src;img.decoding='async';img.alt=it.title||'';img.loading='lazy';
     img.style.objectPosition=(it.fx??50)+'% '+(it.fy??50)+'%';
     t.append(img);b.append(t);
     if(it.title)b.append(el('div','cap',it.title));
@@ -309,7 +309,7 @@ function openLb(list,i,single){lbList=list;cur=(i+list.length)%list.length;const
   const s=$('#lbs');s.replaceChildren();s.className='th'+(wide?' wide':'');
   $('#lbl').style.display=s.style.display=list.length>1?'':'none';
   $('#lbp').style.display=$('#lbr').style.display=list.length>1?'':'none';
-  list.forEach((x,j)=>{const m=el('img',j===cur?'on':'');m.src=x.src;m.alt='';m.style.objectPosition=(x.fx??50)+'% '+(x.fy??50)+'%';m.onclick=()=>openLb(list,j);s.append(m)});
+  list.forEach((x,j)=>{const m=el('img',j===cur?'on':'');m.src=x.thumb||x.src;m.loading='lazy';m.alt='';m.style.objectPosition=(x.fx??50)+'% '+(x.fy??50)+'%';m.onclick=()=>openLb(list,j);s.append(m)});
   const on=s.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'});
   $('#lb').classList.add('on')}
 const closeLb=()=>$('#lb').classList.remove('on');

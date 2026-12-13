@@ -23,7 +23,8 @@
     "허리"
    ],
    "cover": "img/cover-mxm6izmf6xsk.png",
-   "key": "gyultaengrough"
+   "key": "gyultaengrough",
+   "coverThumb": "img/t-cover-mxm6izmf6xsk.webp"
   },
   {
    "id": "pepero",
@@ -66,7 +67,8 @@
     "흉상",
     "깔끔",
     "얇은선"
-   ]
+   ],
+   "thumb": "img/t-mxm6laqfff6l.webp"
   },
   {
    "id": "mxm6m4zsols9",
@@ -84,7 +86,8 @@
     "반신",
     "깔끔",
     "얇은선"
-   ]
+   ],
+   "thumb": "img/t-mxm6m4zsols9.webp"
   },
   {
    "id": "mxm6mwjqz0hz",
@@ -100,7 +103,8 @@
     "흉상",
     "얇은선",
     "깔끔"
-   ]
+   ],
+   "thumb": "img/t-mxm6mwjqz0hz.webp"
   },
   {
    "id": "mxm6p2x0992x",
@@ -117,7 +121,8 @@
     "단색추가",
     "깔끔",
     "얇은선"
-   ]
+   ],
+   "thumb": "img/t-mxm6p2x0992x.webp"
   },
   {
    "id": "mxm6q1a4andz",
@@ -133,7 +138,8 @@
     "흉상",
     "두꺼운선",
     "거친느낌"
-   ]
+   ],
+   "thumb": "img/t-mxm6q1a4andz.webp"
   },
   {
    "id": "mxm6rd0gzelr",
@@ -150,7 +156,8 @@
     "두상",
     "두꺼운선",
     "깔끔"
-   ]
+   ],
+   "thumb": "img/t-mxm6rd0gzelr.webp"
   },
   {
    "id": "mxm6rqu9a2en",
@@ -166,7 +173,8 @@
     "얇은선",
     "깔끔",
     "허벅지"
-   ]
+   ],
+   "thumb": "img/t-mxm6rqu9a2en.webp"
   },
   {
    "id": "mxm6s744chly",
@@ -183,7 +191,8 @@
     "두꺼운선",
     "깔끔",
     "흉상"
-   ]
+   ],
+   "thumb": "img/t-mxm6s744chly.webp"
   },
   {
    "id": "mxm6sb8lzxd9",
@@ -198,7 +207,8 @@
    "tags": [
     "두꺼운선",
     "반신"
-   ]
+   ],
+   "thumb": "img/t-mxm6sb8lzxd9.webp"
   },
   {
    "id": "mxm6scpfggnm",
@@ -212,7 +222,8 @@
    "order": 9,
    "tags": [
     "흉상"
-   ]
+   ],
+   "thumb": "img/t-mxm6scpfggnm.webp"
   },
   {
    "id": "mxm6sevj81zx",
@@ -227,7 +238,8 @@
    "tags": [
     "허벅지",
     "거친느낌"
-   ]
+   ],
+   "thumb": "img/t-mxm6sevj81zx.webp"
   },
   {
    "id": "mxm6uo2o9cks",
@@ -243,7 +255,8 @@
     "거친느낌",
     "두꺼운선",
     "흉상"
-   ]
+   ],
+   "thumb": "img/t-mxm6uo2o9cks.webp"
   },
   {
    "id": "mxm6vle6o1qg",
@@ -254,7 +267,8 @@
    "desc": "",
    "fx": 60,
    "fy": 57,
-   "order": 0
+   "order": 0,
+   "thumb": "img/t-mxm6vle6o1qg.webp"
   },
   {
    "id": "mxm6vnfizppw",
@@ -271,7 +285,8 @@
     "단색추가",
     "허리",
     "얇은선"
-   ]
+   ],
+   "thumb": "img/t-mxm6vnfizppw.webp"
   },
   {
    "id": "mxm6vpfp6pt8",
@@ -287,7 +302,8 @@
     "흉상",
     "깔끔",
     "두꺼운선"
-   ]
+   ],
+   "thumb": "img/t-mxm6vpfp6pt8.webp"
   },
   {
    "id": "mxm6vsy5q9kt",
@@ -298,7 +314,8 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 15
+   "order": 15,
+   "thumb": "img/t-mxm6vsy5q9kt.webp"
   },
   {
    "id": "mxm6z496rrds",
@@ -314,7 +331,8 @@
     "흉상",
     "얇은선",
     "깔끔"
-   ]
+   ],
+   "thumb": "img/t-mxm6z496rrds.webp"
   },
   {
    "id": "mxm6zarlbai6",
@@ -330,7 +348,8 @@
     "흉상",
     "두꺼운선",
     "깔끔"
-   ]
+   ],
+   "thumb": "img/t-mxm6zarlbai6.webp"
   },
   {
    "id": "mxm6zi7ocg7z",
@@ -346,7 +365,8 @@
     "두꺼운선",
     "깔끔",
     "단색추가"
-   ]
+   ],
+   "thumb": "img/t-mxm6zi7ocg7z.webp"
   },
   {
    "id": "mxm6zy9e1h6u",
@@ -362,7 +382,8 @@
     "거친느낌",
     "두꺼운선",
     "흉상"
-   ]
+   ],
+   "thumb": "img/t-mxm6zy9e1h6u.webp"
   },
   {
    "id": "mxm700dwnfc3",
@@ -378,7 +399,8 @@
     "흉상",
     "얇은선",
     "깔끔"
-   ]
+   ],
+   "thumb": "img/t-mxm700dwnfc3.webp"
   },
   {
    "id": "mxm701pq6iop",
@@ -394,7 +416,8 @@
     "흉상",
     "두꺼운선",
     "깔끔"
-   ]
+   ],
+   "thumb": "img/t-mxm701pq6iop.webp"
   },
   {
    "id": "mxm703su5hn3",
@@ -410,7 +433,8 @@
     "흉상",
     "두꺼운선",
     "깔끔"
-   ]
+   ],
+   "thumb": "img/t-mxm703su5hn3.webp"
   },
   {
    "id": "mxm705w3g5po",
@@ -426,7 +450,8 @@
     "흉상",
     "얇은선",
     "깔끔"
-   ]
+   ],
+   "thumb": "img/t-mxm705w3g5po.webp"
   },
   {
    "id": "mxm707evg1w8",
@@ -441,7 +466,8 @@
    "tags": [
     "거친느낌",
     "흉상"
-   ]
+   ],
+   "thumb": "img/t-mxm707evg1w8.webp"
   },
   {
    "id": "mxm708vga2m3",
@@ -457,7 +483,8 @@
     "두꺼운선",
     "깔끔",
     "흉상"
-   ]
+   ],
+   "thumb": "img/t-mxm708vga2m3.webp"
   },
   {
    "id": "mxm70acwy1ze",
@@ -474,7 +501,8 @@
     "깔끔",
     "단색추가",
     "흉상"
-   ]
+   ],
+   "thumb": "img/t-mxm70acwy1ze.webp"
   },
   {
    "id": "mxm70bwtlehd",
@@ -490,7 +518,8 @@
     "두꺼운선",
     "거친느낌",
     "흉상"
-   ]
+   ],
+   "thumb": "img/t-mxm70bwtlehd.webp"
   },
   {
    "id": "mxm70d5x3rqx",
@@ -506,7 +535,8 @@
     "깔끔",
     "흉상",
     "두꺼운선"
-   ]
+   ],
+   "thumb": "img/t-mxm70d5x3rqx.webp"
   },
   {
    "id": "mxm70fbe56s2",
@@ -522,7 +552,8 @@
     "두상",
     "두꺼운선",
     "깔끔"
-   ]
+   ],
+   "thumb": "img/t-mxm70fbe56s2.webp"
   }
  ]
 }
