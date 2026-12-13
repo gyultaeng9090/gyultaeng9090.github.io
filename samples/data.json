@@ -1,0 +1,42 @@
+{
+ "updated": "2026.12",
+ "categories": [
+  {
+   "id": "rough",
+   "name": "러프",
+   "sub": "Point Color",
+   "desc": "",
+   "open": true,
+   "theme": "light",
+   "split": false,
+   "tags": [],
+   "cover": "",
+   "key": "rough-mmh1"
+  },
+  {
+   "id": "pepero",
+   "name": "빼빼로",
+   "sub": "One Day Class",
+   "desc": "",
+   "open": true,
+   "theme": "pepero",
+   "split": true,
+   "tags": [],
+   "cover": "",
+   "key": "pepero-uzo0"
+  },
+  {
+   "id": "halloween",
+   "name": "할로윈",
+   "sub": "Little ghost",
+   "desc": "",
+   "open": true,
+   "theme": "halloween",
+   "split": true,
+   "tags": [],
+   "cover": "",
+   "key": "halloween-lc3e"
+  }
+ ],
+ "items": []
+}
