@@ -35,9 +35,14 @@
    "open": true,
    "theme": "pepero",
    "split": true,
-   "tags": [],
+   "tags": [
+    "컬러코드 오마카세",
+    "맛선택 오마카세",
+    "정해진요소+약간 오마카세",
+    "정해진요소"
+   ],
    "cover": "img/cover-mxm7e1ockatn.png",
-   "key": "pepero-uzo0",
+   "key": "gyultaengpepero",
    "coverThumb": "img/t-cover-mxm7e1ockatn.webp",
    "coverView": "img/v-cover-mxm7e1ockatn.webp"
   },
@@ -598,11 +603,14 @@
    "thumb": "img/t-mxm7hpzhet0z.webp",
    "title": "",
    "desc": "",
-   "fx": 50,
-   "fy": 50,
-   "order": 0,
-   "tags": [],
-   "view": "img/v-mxm7hpzhet0z.webp"
+   "fx": 31,
+   "fy": 49,
+   "order": 8,
+   "tags": [
+    "정해진요소+약간 오마카세"
+   ],
+   "view": "img/v-mxm7hpzhet0z.webp",
+   "zoom": 1.25
   },
   {
    "id": "mxm7hsa4f06p",
@@ -614,8 +622,10 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 1,
-   "tags": [],
+   "order": 3,
+   "tags": [
+    "정해진요소+약간 오마카세"
+   ],
    "view": "img/v-mxm7hsa4f06p.webp"
   },
   {
@@ -626,11 +636,14 @@
    "thumb": "img/t-mxm7i15jgbob.webp",
    "title": "",
    "desc": "",
-   "fx": 50,
-   "fy": 50,
-   "order": 2,
-   "tags": [],
-   "view": "img/v-mxm7i15jgbob.webp"
+   "fx": 31,
+   "fy": 49,
+   "order": 9,
+   "tags": [
+    "컬러코드 오마카세"
+   ],
+   "view": "img/v-mxm7i15jgbob.webp",
+   "zoom": 1.25
   },
   {
    "id": "mxm7i38bbrwg",
@@ -642,8 +655,10 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 3,
-   "tags": [],
+   "order": 0,
+   "tags": [
+    "컬러코드 오마카세"
+   ],
    "view": "img/v-mxm7i38bbrwg.webp"
   },
   {
@@ -654,11 +669,14 @@
    "thumb": "img/t-mxm7i78idlby.webp",
    "title": "",
    "desc": "",
-   "fx": 50,
-   "fy": 50,
-   "order": 4,
-   "tags": [],
-   "view": "img/v-mxm7i78idlby.webp"
+   "fx": 31,
+   "fy": 49,
+   "order": 10,
+   "tags": [
+    "컬러코드 오마카세"
+   ],
+   "view": "img/v-mxm7i78idlby.webp",
+   "zoom": 1.25
   },
   {
    "id": "mxm7i9djvqbw",
@@ -670,8 +688,10 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 5,
-   "tags": [],
+   "order": 2,
+   "tags": [
+    "컬러코드 오마카세"
+   ],
    "view": "img/v-mxm7i9djvqbw.webp"
   },
   {
@@ -682,11 +702,14 @@
    "thumb": "img/t-mxm7idoc0k6t.webp",
    "title": "",
    "desc": "",
-   "fx": 50,
-   "fy": 50,
-   "order": 6,
-   "tags": [],
-   "view": "img/v-mxm7idoc0k6t.webp"
+   "fx": 31,
+   "fy": 49,
+   "order": 11,
+   "tags": [
+    "맛선택 오마카세"
+   ],
+   "view": "img/v-mxm7idoc0k6t.webp",
+   "zoom": 1.25
   },
   {
    "id": "mxm7iftmofgl",
@@ -698,8 +721,10 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 7,
-   "tags": [],
+   "order": 1,
+   "tags": [
+    "맛선택 오마카세"
+   ],
    "view": "img/v-mxm7iftmofgl.webp"
   },
   {
@@ -710,11 +735,14 @@
    "thumb": "img/t-mxm7iji9m32i.webp",
    "title": "",
    "desc": "",
-   "fx": 50,
-   "fy": 50,
-   "order": 8,
-   "tags": [],
-   "view": "img/v-mxm7iji9m32i.webp"
+   "fx": 31,
+   "fy": 49,
+   "order": 12,
+   "tags": [
+    "정해진요소"
+   ],
+   "view": "img/v-mxm7iji9m32i.webp",
+   "zoom": 1.25
   },
   {
    "id": "mxm7ip0hmx4v",
@@ -724,11 +752,14 @@
    "thumb": "img/t-mxm7ip0hmx4v.webp",
    "title": "",
    "desc": "",
-   "fx": 50,
-   "fy": 50,
-   "order": 9,
-   "tags": [],
-   "view": "img/v-mxm7ip0hmx4v.webp"
+   "fx": 31,
+   "fy": 49,
+   "order": 13,
+   "tags": [
+    "맛선택 오마카세"
+   ],
+   "view": "img/v-mxm7ip0hmx4v.webp",
+   "zoom": 1.25
   },
   {
    "id": "mxm7iupufg2c",
@@ -738,11 +769,14 @@
    "thumb": "img/t-mxm7iupufg2c.webp",
    "title": "",
    "desc": "",
-   "fx": 50,
-   "fy": 50,
-   "order": 10,
-   "tags": [],
-   "view": "img/v-mxm7iupufg2c.webp"
+   "fx": 31,
+   "fy": 49,
+   "order": 14,
+   "tags": [
+    "맛선택 오마카세"
+   ],
+   "view": "img/v-mxm7iupufg2c.webp",
+   "zoom": 1.25
   },
   {
    "id": "mxm7j0dyswlt",
@@ -752,11 +786,14 @@
    "thumb": "img/t-mxm7j0dyswlt.webp",
    "title": "",
    "desc": "",
-   "fx": 50,
-   "fy": 50,
-   "order": 11,
-   "tags": [],
-   "view": "img/v-mxm7j0dyswlt.webp"
+   "fx": 31,
+   "fy": 49,
+   "order": 15,
+   "tags": [
+    "컬러코드 오마카세"
+   ],
+   "view": "img/v-mxm7j0dyswlt.webp",
+   "zoom": 1.25
   },
   {
    "id": "mxm7j2f4zc6n",
@@ -766,11 +803,163 @@
    "thumb": "img/t-mxm7j2f4zc6n.webp",
    "title": "",
    "desc": "",
-   "fx": 50,
-   "fy": 50,
-   "order": 12,
-   "tags": [],
+   "fx": 51,
+   "fy": 60,
+   "order": 4,
+   "tags": [
+    "컬러코드 오마카세"
+   ],
    "view": "img/v-mxm7j2f4zc6n.webp"
+  },
+  {
+   "id": "mxmacwqv66eb",
+   "cat": "pepero",
+   "kind": "normal",
+   "src": "img/mxmacwqv66eb.png",
+   "title": "",
+   "desc": "",
+   "fx": 31,
+   "fy": 49,
+   "order": 16,
+   "thumb": "img/t-mxmacwqv66eb.webp",
+   "view": "img/v-mxmacwqv66eb.webp",
+   "zoom": 1.25,
+   "tags": [
+    "컬러코드 오마카세"
+   ]
+  },
+  {
+   "id": "mxmad2fheusw",
+   "cat": "pepero",
+   "kind": "normal",
+   "src": "img/mxmad2fheusw.png",
+   "title": "",
+   "desc": "",
+   "fx": 31,
+   "fy": 49,
+   "order": 17,
+   "thumb": "img/t-mxmad2fheusw.webp",
+   "view": "img/v-mxmad2fheusw.webp",
+   "tags": [
+    "컬러코드 오마카세"
+   ],
+   "zoom": 1.25
+  },
+  {
+   "id": "mxmad80y26c7",
+   "cat": "pepero",
+   "kind": "normal",
+   "src": "img/mxmad80y26c7.png",
+   "title": "",
+   "desc": "",
+   "fx": 31,
+   "fy": 49,
+   "order": 18,
+   "thumb": "img/t-mxmad80y26c7.webp",
+   "view": "img/v-mxmad80y26c7.webp",
+   "zoom": 1.25,
+   "tags": [
+    "컬러코드 오마카세"
+   ]
+  },
+  {
+   "id": "mxmadc7225f9",
+   "cat": "pepero",
+   "kind": "header",
+   "src": "img/mxmadc7225f9.png",
+   "title": "",
+   "desc": "",
+   "fx": 52,
+   "fy": 70,
+   "order": 6,
+   "thumb": "img/t-mxmadc7225f9.webp",
+   "view": "img/v-mxmadc7225f9.webp",
+   "tags": [
+    "컬러코드 오마카세"
+   ]
+  },
+  {
+   "id": "mxmadg1fz7c0",
+   "cat": "pepero",
+   "kind": "normal",
+   "src": "img/mxmadg1fz7c0.png",
+   "title": "",
+   "desc": "",
+   "fx": 31,
+   "fy": 49,
+   "order": 19,
+   "thumb": "img/t-mxmadg1fz7c0.webp",
+   "view": "img/v-mxmadg1fz7c0.webp",
+   "zoom": 1.25,
+   "tags": [
+    "정해진요소"
+   ]
+  },
+  {
+   "id": "mxmadkb2h4ku",
+   "cat": "pepero",
+   "kind": "header",
+   "src": "img/mxmadkb2h4ku.png",
+   "title": "",
+   "desc": "",
+   "fx": 52,
+   "fy": 39,
+   "order": 5,
+   "thumb": "img/t-mxmadkb2h4ku.webp",
+   "view": "img/v-mxmadkb2h4ku.webp",
+   "tags": [
+    "정해진요소"
+   ]
+  },
+  {
+   "id": "mxmadr7v6qyn",
+   "cat": "pepero",
+   "kind": "normal",
+   "src": "img/mxmadr7v6qyn.png",
+   "title": "",
+   "desc": "",
+   "fx": 31,
+   "fy": 49,
+   "order": 20,
+   "thumb": "img/t-mxmadr7v6qyn.webp",
+   "view": "img/v-mxmadr7v6qyn.webp",
+   "zoom": 1.25,
+   "tags": [
+    "정해진요소+약간 오마카세"
+   ]
+  },
+  {
+   "id": "mxmbrevpm59m",
+   "cat": "pepero",
+   "kind": "normal",
+   "src": "img/mxmbrevpm59m.png",
+   "title": "",
+   "desc": "",
+   "fx": 31,
+   "fy": 49,
+   "order": 21,
+   "thumb": "img/t-mxmbrevpm59m.webp",
+   "view": "img/v-mxmbrevpm59m.webp",
+   "tags": [
+    "컬러코드 오마카세"
+   ],
+   "zoom": 1.25
+  },
+  {
+   "id": "mxmbrjiio752",
+   "cat": "pepero",
+   "kind": "header",
+   "src": "img/mxmbrjiio752.png",
+   "title": "",
+   "desc": "",
+   "fx": 51,
+   "fy": 93,
+   "order": 7,
+   "thumb": "img/t-mxmbrjiio752.webp",
+   "view": "img/v-mxmbrjiio752.webp",
+   "tags": [
+    "컬러코드 오마카세"
+   ]
   }
  ]
 }
