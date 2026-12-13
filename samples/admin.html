@@ -216,6 +216,8 @@ function renderCats(){
   data.categories.forEach(c=>{const b=el('button','cat'+(c.id===curCat?' on':''),c.name||'이름 없음');b.onclick=()=>{curCat=c.id;renderCats();renderCat()};box.append(b)});
   const a=el('button','cat add','+ 추가');a.onclick=()=>{const id='c'+rid(6);data.categories.push({id,name:'새 카테고리',sub:'Sample',desc:'',open:true,tags:[],key:'s-'+rid(6)});curCat=id;renderCats();renderCat();setDirty()};box.append(a);
 }
+function rawBase(){const [o,r]=cfg.repo.split('/');return 'https://raw.githubusercontent.com/'+o+'/'+r+'/main/'+DIR+'/'}
+const imgUrl=src=>!src?'':(DEMO||/^https?:/.test(src))?src:rawBase()+src;
 function siteBase(){
   if(DEMO)return location.origin+location.pathname.replace(/admin\.html$/,'');
   const [o,r]=cfg.repo.split('/');
@@ -237,7 +239,7 @@ bind('#cName','name',renderCats);bind('#cSub','sub');bind('#cDesc','desc');
 bind('#cKey','key',()=>{const c=cat();c.key=c.key.replace(/[^a-zA-Z0-9_-]/g,'');$('#cKey').value=c.key;$('#cLink').value=siteBase()+'?c='+c.key});
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{const c=cat();if(!c)return;c.theme=b.dataset.t;document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));setDirty()});
 $('#cSplit').onclick=()=>{const c=cat();c.split=!c.split;$('#cSplit').classList.toggle('on',c.split);renderGrid();setDirty()};
-function renderCover(){const c=cat(),v=$('#cvPrev'),u=c._coverPreview||c.cover;v.style.backgroundImage=u?`url("${u}")`:'';v.textContent=u?'':'없음';$('#cvDel').disabled=!u;$('#cvUp').textContent=u?'이미지 바꾸기':'이미지 올리기'}
+function renderCover(){const c=cat(),v=$('#cvPrev'),u=c._coverPreview||imgUrl(c.cover);v.style.backgroundImage=u?`url("${u}")`:'';v.textContent=u?'':'없음';$('#cvDel').disabled=!u;$('#cvUp').textContent=u?'이미지 바꾸기':'이미지 올리기'}
 $('#cvUp').onclick=()=>$('#cvFile').click();
 $('#cvDel').onclick=()=>{const c=cat();if(!confirm('대표 이미지를 뺄까요?'))return;if(c.cover)pendingDel.push(c.cover);c.cover='';delete c._coverPreview;renderCover();setDirty()};
 $('#cvFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const c=cat();
@@ -279,7 +281,7 @@ function renderGrid(){
     c.ondragover=e=>{if(dragId&&dragId!==it.id){e.preventDefault();c.classList.add('over')}};
     c.ondragleave=()=>c.classList.remove('over');
     c.ondrop=e=>{e.preventDefault();c.classList.remove('over');const L=catItems();const from=L.findIndex(x=>x.id===dragId);const [m]=L.splice(from,1);L.splice(L.findIndex(x=>x.id===it.id)+(from<=idx?1:0),0,m);reorder(L)};
-    const th=el('div','thumb'+(cat().split?(it.kind==='header'?' wide':' n43'):'')),img=el('img');img.src=it._preview||it.src;img.alt='';
+    const th=el('div','thumb'+(cat().split?(it.kind==='header'?' wide':' n43'):'')),img=el('img');img.src=it._preview||imgUrl(it.src);img.alt='';
     const pos=()=>img.style.objectPosition=(it.fx??50)+'% '+(it.fy??50)+'%';pos();
     th.append(img,el('div','tip','끌어서 보일 위치 조정'));
     if(it._uploading)th.append(el('div','up','올리는 중…'));
