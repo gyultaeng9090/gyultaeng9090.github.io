@@ -303,7 +303,7 @@ function grid(list,wide,cols){
   if(!list.length)g.append(el('div','empty','샘플을 준비 중이에요.'));
   list.forEach((it,i)=>{
     const b=el('button','card');b.type='button';
-    const t=el('div','thumb'+(wide?' wide':'')),img=el('img');setImg(img,it.thumb||it.src);img.decoding='async';img.alt=it.title||'';img.loading='lazy';
+    const t=el('div','thumb'+(wide?' wide':'')),img=el('img');img.dataset.q='';img._item=it;img.decoding='async';img.alt=it.title||'';img.loading='lazy';
     fit(img,it);
     const tin=el('div','tin');tin.append(img);t.append(tin);t.insertAdjacentHTML('beforeend','<svg class="frm" aria-hidden="true"><rect/></svg>');b.append(t);
     if(it.title)b.append(el('div','cap',it.title));
@@ -311,7 +311,10 @@ function grid(list,wide,cols){
   });
   gw.append(g);return gw;
 }
+function pickImgs(){document.querySelectorAll('.thumb img').forEach(img=>{const it=img._item;if(!it)return;const w=img.parentNode.getBoundingClientRect().width||300;const need=w*(it.zoom||1)*(window.devicePixelRatio||1);const want=(need>1100&&it.view)?it.view:(it.thumb||it.src);if(img.dataset.q===want)return;if(img.dataset.q===it.view&&want!==it.view)return;img.dataset.q=want;setImg(img,want)})}
+let pickT;addEventListener('resize',()=>{clearTimeout(pickT);pickT=setTimeout(pickImgs,200)});
 function drawBody(){
+  requestAnimationFrame(()=>requestAnimationFrame(pickImgs));
   const body=$('#body');body.replaceChildren();
   const list=tagSel.size?all.filter(i=>[...tagSel].every(t=>(i.tags||[]).includes(t))):all;
   if(!cat.split){body.append(grid(list,false));return}
