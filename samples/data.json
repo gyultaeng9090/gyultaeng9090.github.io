@@ -3,15 +3,27 @@
  "categories": [
   {
    "id": "rough",
-   "name": "러프",
-   "sub": "Point Color",
+   "name": "러프타입",
+   "sub": " (포인트컬러+2)",
    "desc": "",
    "open": true,
    "theme": "light",
    "split": false,
-   "tags": [],
-   "cover": "",
-   "key": "rough-mmh1"
+   "tags": [
+    "단색추가",
+    "흉상",
+    "반신",
+    "두상",
+    "퀄업",
+    "얇은선",
+    "두꺼운선",
+    "깔끔",
+    "거친느낌",
+    "허벅지",
+    "허리"
+   ],
+   "cover": "img/cover-mxm6izmf6xsk.png",
+   "key": "gyultaengrough"
   },
   {
    "id": "pepero",
@@ -38,5 +50,479 @@
    "key": "halloween-lc3e"
   }
  ],
- "items": []
+ "items": [
+  {
+   "id": "mxm6laqfff6l",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6laqfff6l.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 1,
+   "tags": [
+    "단색추가",
+    "흉상",
+    "깔끔",
+    "얇은선"
+   ]
+  },
+  {
+   "id": "mxm6m4zsols9",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6m4zsols9.png",
+   "title": "",
+   "desc": "",
+   "fx": 34,
+   "fy": 91,
+   "order": 2,
+   "tags": [
+    "단색추가",
+    "퀄업",
+    "반신",
+    "깔끔",
+    "얇은선"
+   ]
+  },
+  {
+   "id": "mxm6mwjqz0hz",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6mwjqz0hz.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 3,
+   "tags": [
+    "흉상",
+    "얇은선",
+    "깔끔"
+   ]
+  },
+  {
+   "id": "mxm6p2x0992x",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6p2x0992x.png",
+   "title": "",
+   "desc": "",
+   "fx": 36,
+   "fy": 35,
+   "order": 4,
+   "tags": [
+    "반신",
+    "단색추가",
+    "깔끔",
+    "얇은선"
+   ]
+  },
+  {
+   "id": "mxm6q1a4andz",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6q1a4andz.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 5,
+   "tags": [
+    "흉상",
+    "두꺼운선",
+    "거친느낌"
+   ]
+  },
+  {
+   "id": "mxm6rd0gzelr",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6rd0gzelr.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 7,
+   "tags": [
+    "단색추가",
+    "두상",
+    "두꺼운선",
+    "깔끔"
+   ]
+  },
+  {
+   "id": "mxm6rqu9a2en",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6rqu9a2en.png",
+   "title": "",
+   "desc": "",
+   "fx": 43,
+   "fy": 49,
+   "order": 6,
+   "tags": [
+    "얇은선",
+    "깔끔",
+    "허벅지"
+   ]
+  },
+  {
+   "id": "mxm6s744chly",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6s744chly.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 8,
+   "tags": [
+    "단색추가",
+    "두꺼운선",
+    "깔끔",
+    "흉상"
+   ]
+  },
+  {
+   "id": "mxm6sb8lzxd9",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6sb8lzxd9.png",
+   "title": "",
+   "desc": "",
+   "fx": 29,
+   "fy": 49,
+   "order": 13,
+   "tags": [
+    "두꺼운선",
+    "반신"
+   ]
+  },
+  {
+   "id": "mxm6scpfggnm",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6scpfggnm.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 9,
+   "tags": [
+    "흉상"
+   ]
+  },
+  {
+   "id": "mxm6sevj81zx",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6sevj81zx.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 10,
+   "tags": [
+    "허벅지",
+    "거친느낌"
+   ]
+  },
+  {
+   "id": "mxm6uo2o9cks",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6uo2o9cks.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 11,
+   "tags": [
+    "거친느낌",
+    "두꺼운선",
+    "흉상"
+   ]
+  },
+  {
+   "id": "mxm6vle6o1qg",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6vle6o1qg.png",
+   "title": "",
+   "desc": "",
+   "fx": 60,
+   "fy": 57,
+   "order": 0
+  },
+  {
+   "id": "mxm6vnfizppw",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6vnfizppw.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 12,
+   "tags": [
+    "깔끔",
+    "단색추가",
+    "허리",
+    "얇은선"
+   ]
+  },
+  {
+   "id": "mxm6vpfp6pt8",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6vpfp6pt8.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 14,
+   "tags": [
+    "흉상",
+    "깔끔",
+    "두꺼운선"
+   ]
+  },
+  {
+   "id": "mxm6vsy5q9kt",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6vsy5q9kt.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 15
+  },
+  {
+   "id": "mxm6z496rrds",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6z496rrds.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 16,
+   "tags": [
+    "흉상",
+    "얇은선",
+    "깔끔"
+   ]
+  },
+  {
+   "id": "mxm6zarlbai6",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6zarlbai6.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 17,
+   "tags": [
+    "흉상",
+    "두꺼운선",
+    "깔끔"
+   ]
+  },
+  {
+   "id": "mxm6zi7ocg7z",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6zi7ocg7z.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 18,
+   "tags": [
+    "두꺼운선",
+    "깔끔",
+    "단색추가"
+   ]
+  },
+  {
+   "id": "mxm6zy9e1h6u",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm6zy9e1h6u.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 19,
+   "tags": [
+    "거친느낌",
+    "두꺼운선",
+    "흉상"
+   ]
+  },
+  {
+   "id": "mxm700dwnfc3",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm700dwnfc3.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 20,
+   "tags": [
+    "흉상",
+    "얇은선",
+    "깔끔"
+   ]
+  },
+  {
+   "id": "mxm701pq6iop",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm701pq6iop.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 21,
+   "tags": [
+    "흉상",
+    "두꺼운선",
+    "깔끔"
+   ]
+  },
+  {
+   "id": "mxm703su5hn3",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm703su5hn3.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 22,
+   "tags": [
+    "흉상",
+    "두꺼운선",
+    "깔끔"
+   ]
+  },
+  {
+   "id": "mxm705w3g5po",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm705w3g5po.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 23,
+   "tags": [
+    "흉상",
+    "얇은선",
+    "깔끔"
+   ]
+  },
+  {
+   "id": "mxm707evg1w8",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm707evg1w8.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 24,
+   "tags": [
+    "거친느낌",
+    "흉상"
+   ]
+  },
+  {
+   "id": "mxm708vga2m3",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm708vga2m3.png",
+   "title": "",
+   "desc": "",
+   "fx": 16,
+   "fy": 70,
+   "order": 25,
+   "tags": [
+    "두꺼운선",
+    "깔끔",
+    "흉상"
+   ]
+  },
+  {
+   "id": "mxm70acwy1ze",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm70acwy1ze.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 49,
+   "order": 26,
+   "tags": [
+    "두꺼운선",
+    "깔끔",
+    "단색추가",
+    "흉상"
+   ]
+  },
+  {
+   "id": "mxm70bwtlehd",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm70bwtlehd.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 27,
+   "tags": [
+    "두꺼운선",
+    "거친느낌",
+    "흉상"
+   ]
+  },
+  {
+   "id": "mxm70d5x3rqx",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm70d5x3rqx.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 28,
+   "tags": [
+    "깔끔",
+    "흉상",
+    "두꺼운선"
+   ]
+  },
+  {
+   "id": "mxm70fbe56s2",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxm70fbe56s2.png",
+   "title": "",
+   "desc": "",
+   "fx": 62,
+   "fy": 57,
+   "order": 29,
+   "tags": [
+    "두상",
+    "두꺼운선",
+    "깔끔"
+   ]
+  }
+ ]
 }
