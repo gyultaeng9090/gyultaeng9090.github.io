@@ -242,13 +242,14 @@ const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt
 const THEMES=['dark','pepero','halloween'];
 const OWNER=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]:'gyultaeng9780',REPO=OWNER+'.github.io';
 const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/samples/';
+const fit=(img,it)=>{const fx=(it.fx??50)+'%',fy=(it.fy??50)+'%',z=it.zoom??1;img.style.objectPosition=fx+' '+fy;img.style.transformOrigin=fx+' '+fy;img.style.transform=z>1?'scale('+z+')':''};
 const setImg=(img,path)=>{delete img.dataset.f;img.src=path;img.onerror=()=>{if(!img.dataset.f&&!/^https?:/.test(path)){img.dataset.f=1;img.src=RAW+path}}};
 async function getData(){
   try{const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/samples/data.json?ref=main&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return await r.json()}catch(e){}
   try{const r=await fetch(RAW+'data.json?t='+Date.now());if(r.ok)return await r.json()}catch(e){}
   return await (await fetch('data.json?t='+Date.now())).json();
 }
-let cat=null,all=[],tagSel='',sec='all',lbList=[],cur=0;
+let cat=null,all=[],tagSel=new Set(),sec='all',lbList=[],cur=0;
 const kindOf=i=>i.kind==='header'?'header':'normal';
 async function load(){
   const key=new URLSearchParams(location.search).get('c');
@@ -280,7 +281,7 @@ async function load(){
   const right=el('div','right'),bar=el('div','bar');
   if(cat.split){const sg=el('div','seg');[['all','전체'],['normal','일반'],['header','헤더']].forEach(([k,t])=>{const b=el('button',k===sec?'on':'');b.type='button';b.append(el('span','',t));b.onclick=()=>{sec=k;sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawBody()};sg.append(b)});bar.append(sg)}
   const tags=(cat.tags||[]).filter(t=>all.some(i=>(i.tags||[]).includes(t)));
-  if(tags.length){if(cat.split)bar.append(el('div','vsep'));const tb=el('div','tags');['',...tags].forEach(t=>{const b=el('button','tag'+(t===tagSel?' on':''));b.type='button';b.append(el('span','',t||'전체'));b.onclick=()=>{tagSel=t;tb.querySelectorAll('.tag').forEach(x=>x.classList.toggle('on',x===b));drawBody()};tb.append(b)});bar.append(tb)}
+  if(tags.length){if(cat.split)bar.append(el('div','vsep'));const tb=el('div','tags');['',...tags].forEach(t=>{const b=el('button','tag'+((t===''?!tagSel.size:tagSel.has(t))?' on':''));b.type='button';b.dataset.t=t;b.append(el('span','',t||'전체'));b.onclick=()=>{if(t==='')tagSel.clear();else tagSel.has(t)?tagSel.delete(t):tagSel.add(t);tb.querySelectorAll('.tag').forEach(x=>x.classList.toggle('on',x.dataset.t===''?!tagSel.size:tagSel.has(x.dataset.t)));drawBody()};tb.append(b)});bar.append(tb)}
   if(bar.children.length)right.append(bar);
   const body=el('div','body');body.id='body';right.append(body);
   wrap.append(aside,right);app.replaceChildren(wrap);drawBody();
@@ -291,7 +292,7 @@ function grid(list,wide,cols){
   list.forEach((it,i)=>{
     const b=el('button','card');b.type='button';
     const t=el('div','thumb'+(wide?' wide':'')),img=el('img');setImg(img,it.thumb||it.src);img.decoding='async';img.alt=it.title||'';img.loading='lazy';
-    img.style.objectPosition=(it.fx??50)+'% '+(it.fy??50)+'%';
+    fit(img,it);
     t.append(img);b.append(t);
     if(it.title)b.append(el('div','cap',it.title));
     b.onclick=()=>openLb(list,i);g.append(b);
@@ -300,7 +301,7 @@ function grid(list,wide,cols){
 }
 function drawBody(){
   const body=$('#body');body.replaceChildren();
-  const list=tagSel?all.filter(i=>(i.tags||[]).includes(tagSel)):all;
+  const list=tagSel.size?all.filter(i=>[...tagSel].every(t=>(i.tags||[]).includes(t))):all;
   if(!cat.split){body.append(grid(list,false));return}
   const N=list.filter(i=>kindOf(i)==='normal'),H=list.filter(i=>kindOf(i)==='header');
   if(sec==='normal'){body.append(grid(N,false,'c3'));return}

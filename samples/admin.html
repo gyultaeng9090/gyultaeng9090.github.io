@@ -82,7 +82,21 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
 .gwrap{flex:1;min-height:0;overflow-y:auto;padding:4px 10px 4px 4px;margin:-4px -10px -4px -4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .card{padding:10px;border-radius:20px;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.55);border:var(--gb)}
-.card.drag{opacity:.4}.card.over{outline:2px dashed var(--p);outline-offset:3px}
+.card.drag{opacity:.4}
+.card.sel{outline:2.5px solid var(--p);outline-offset:-1px}
+.thumb img{will-change:transform}
+.chk{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:7px;border:1.5px solid rgba(255,255,255,.95);background:rgba(46,43,54,.28);color:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;backdrop-filter:blur(6px)}
+.chk svg{display:block}
+.chk.on{background:var(--p);border-color:var(--p);color:#fff}
+.zrow{display:flex;align-items:center;gap:8px}
+.zl{font-size:11.5px;font-weight:700;color:var(--mute);flex:none}
+.zr{flex:1;accent-color:var(--p);min-width:0}
+.zv{font-size:11.5px;font-weight:700;color:var(--sub);width:38px;text-align:right;flex:none}
+.cprow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn.ghost.sm:not(.ic){padding:0 11px 1px}
+.selbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-radius:16px}
+.sb-t{font-size:12.5px;font-weight:700;color:var(--sub);margin-right:auto}
+.sb-c{font-size:12px;color:var(--mute);margin-right:4px}.card.over{outline:2px dashed var(--p);outline-offset:3px}
 .thumb{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;cursor:grab;touch-action:none;background:#eee}
 .thumb:active{cursor:grabbing}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
@@ -156,6 +170,7 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
       <button class="btn y" id="addImg">그림 추가</button>
       <input type="file" id="file" accept="image/*" multiple hidden>
     </div>
+    <div class="selbar glass" id="selbar"></div>
     <div class="gwrap"><div class="grid" id="grid"></div></div>
   </div>
 </div>
@@ -272,25 +287,55 @@ function catItems(){return data.items.filter(i=>i.cat===curCat).sort((a,b)=>a.or
 function reorder(list){list.forEach((it,i)=>it.order=i);setDirty();renderGrid()}
 const ICON={l:'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',r:'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M4.5 2.5L8 6 4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 let dragId=null;
+let sel=new Set(),views={};
+let clip=null;try{clip=JSON.parse(localStorage.getItem('sg_clip')||'null')}catch(e){}
+const vals=it=>({fx:it.fx??50,fy:it.fy??50,zoom:it.zoom??1});
+const clipText=()=>clip?`위치 ${clip.fx}·${clip.fy} / 확대 ${Math.round(clip.zoom*100)}%`:'없음';
+function group(it){return sel.has(it.id)?catItems().filter(x=>sel.has(x.id)):[it]}
+function applyTo(list,v){list.forEach(x=>{if(v.fx!=null)x.fx=v.fx;if(v.fy!=null)x.fy=v.fy;if(v.zoom!=null)x.zoom=v.zoom;views[x.id]&&views[x.id].draw()})}
+function renderSelBar(){
+  const b=$('#selbar');b.replaceChildren();if(!cat())return;
+  const L=catItems();
+  b.append(el('span','sb-t',sel.size?`${sel.size}개 선택됨 · 선택한 그림은 위치·확대가 함께 바뀌어요`:'그림 왼쪽 위 네모를 눌러 여러 개를 고르면 함께 바꿀 수 있어요'));
+  b.append(el('span','sb-c','복사한 값: '+clipText()));
+  const mk=(t,fn,dis)=>{const x=el('button','btn ghost sm',t);x.disabled=!!dis;x.onclick=fn;b.append(x)};
+  mk('전체 선택',()=>{L.forEach(x=>sel.add(x.id));renderGrid()},!L.length||sel.size===L.length);
+  mk('선택 해제',()=>{sel.clear();renderGrid()},!sel.size);
+  mk('선택에 붙여넣기',()=>{applyTo(L.filter(x=>sel.has(x.id)),clip);setDirty();toast(sel.size+'개에 붙여넣었어요')},!sel.size||!clip);
+}
 function renderGrid(){
-  const list=catItems(),g=$('#grid');g.replaceChildren();
-  const t=$('#gTitle');t.textContent=(cat().name||'')+' 그림';t.append(el('span','',list.length+'점 · 그림을 끌어 보일 위치 조정 · 카드를 끌어 순서 변경'));
+  const list=catItems(),g=$('#grid');g.replaceChildren();views={};
+  [...sel].forEach(id=>{if(!list.some(x=>x.id===id))sel.delete(id)});
+  const t=$('#gTitle');t.textContent=(cat().name||'')+' 그림';t.append(el('span','',list.length+'점 · 그림을 끌어 위치 조정 · 아래 막대로 확대 · 카드를 끌어 순서 변경'));
+  renderSelBar();
   if(!list.length){g.append(el('div','empty','아직 그림이 없어요. 오른쪽 위 ‘그림 추가’로 올려 주세요.'));return}
   list.forEach((it,idx)=>{
-    const c=el('div','card');c.draggable=true;
-    c.ondragstart=e=>{if(e.target.closest('.thumb,.inp,.ct')){e.preventDefault();return}dragId=it.id;c.classList.add('drag')};
+    const c=el('div','card'+(sel.has(it.id)?' sel':''));c.draggable=true;
+    c.ondragstart=e=>{if(e.target.closest('.thumb,.inp,.ct,.zrow,.chk')){e.preventDefault();return}dragId=it.id;c.classList.add('drag')};
     c.ondragend=()=>{dragId=null;c.classList.remove('drag')};
     c.ondragover=e=>{if(dragId&&dragId!==it.id){e.preventDefault();c.classList.add('over')}};
     c.ondragleave=()=>c.classList.remove('over');
     c.ondrop=e=>{e.preventDefault();c.classList.remove('over');const L=catItems();const from=L.findIndex(x=>x.id===dragId);const [m]=L.splice(from,1);L.splice(L.findIndex(x=>x.id===it.id)+(from<=idx?1:0),0,m);reorder(L)};
     const th=el('div','thumb'+(cat().split?(it.kind==='header'?' wide':' n43'):'')),img=el('img');img.src=it._preview||imgUrl(it.thumb||it.src);img.alt='';
-    const pos=()=>img.style.objectPosition=(it.fx??50)+'% '+(it.fy??50)+'%';pos();
-    th.append(img,el('div','tip','끌어서 보일 위치 조정'));
+    const zr=document.createElement('input');zr.type='range';zr.min='1';zr.max='3';zr.step='0.05';zr.className='zr';
+    const zv=el('span','zv');
+    const draw=()=>{const v=vals(it);img.style.objectPosition=v.fx+'% '+v.fy+'%';img.style.transformOrigin=v.fx+'% '+v.fy+'%';img.style.transform=v.zoom>1?'scale('+v.zoom+')':'';zr.value=v.zoom;zv.textContent=Math.round(v.zoom*100)+'%'};
+    views[it.id]={draw};draw();
+    const chk=el('button','chk'+(sel.has(it.id)?' on':''));chk.title='선택';chk.innerHTML='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    chk.onpointerdown=e=>e.stopPropagation();
+    chk.onclick=e=>{e.stopPropagation();sel.has(it.id)?sel.delete(it.id):sel.add(it.id);c.classList.toggle('sel');chk.classList.toggle('on');renderSelBar()};
+    th.append(img,el('div','tip','끌어서 보일 위치 조정'),chk);
     if(it._uploading)th.append(el('div','up','올리는 중…'));
-    th.onpointerdown=e=>{th.setPointerCapture(e.pointerId);const sx=e.clientX,sy=e.clientY,fx=it.fx??50,fy=it.fy??50,w=th.clientWidth,h=th.clientHeight;
-      th.onpointermove=m=>{it.fx=Math.round(Math.min(100,Math.max(0,fx-(m.clientX-sx)/w*150)));it.fy=Math.round(Math.min(100,Math.max(0,fy-(m.clientY-sy)/h*150)));pos()};
-      th.onpointerup=()=>{th.onpointermove=null;th.onpointerup=null;if(it.fx!==fx||it.fy!==fy)setDirty()}};
-    th.ondblclick=()=>{it.fx=50;it.fy=50;pos();setDirty()};
+    th.onpointerdown=e=>{if(e.target.closest('.chk'))return;th.setPointerCapture(e.pointerId);const sx=e.clientX,sy=e.clientY,v0=vals(it),w=th.clientWidth,h=th.clientHeight,k=150/v0.zoom;
+      th.onpointermove=m=>{const fx=Math.round(Math.min(100,Math.max(0,v0.fx-(m.clientX-sx)/w*k))),fy=Math.round(Math.min(100,Math.max(0,v0.fy-(m.clientY-sy)/h*k)));applyTo(group(it),{fx,fy})};
+      th.onpointerup=()=>{th.onpointermove=null;th.onpointerup=null;const v=vals(it);if(v.fx!==v0.fx||v.fy!==v0.fy)setDirty()}};
+    th.ondblclick=e=>{if(e.target.closest('.chk'))return;applyTo(group(it),{fx:50,fy:50,zoom:1});setDirty()};
+    zr.oninput=()=>{applyTo(group(it),{zoom:+zr.value});setDirty()};
+    const zrow=el('div','zrow');zrow.append(el('span','zl','확대'),zr,zv);
+    const cp=el('div','cprow');
+    const bc=el('button','btn ghost sm','값 복사');bc.onclick=()=>{clip=vals(it);try{localStorage.setItem('sg_clip',JSON.stringify(clip))}catch(e){}renderSelBar();toast('위치·확대 값을 복사했어요')};
+    const bp=el('button','btn ghost sm','붙여넣기');bp.disabled=!clip;bp.onclick=()=>{if(!clip)return;applyTo(group(it),clip);setDirty()};
+    cp.append(bc,bp);
     const ti=el('input','inp');ti.placeholder='제목 (예: 반신 · 정면)';ti.value=it.title||'';ti.oninput=()=>{it.title=ti.value;setDirty()};
     const de=el('textarea','inp');de.placeholder='설명 (크게 볼 때 보여요)';de.value=it.desc||'';de.oninput=()=>{it.desc=de.value;setDirty()};
     const ctg=el('div','ctags');const ctl=cat().tags||[];
@@ -300,9 +345,9 @@ function renderGrid(){
     const a=el('div','acts');
     const bl=el('button','btn ghost sm ic');bl.innerHTML=ICON.l;bl.title='앞으로';bl.disabled=idx===0;bl.onclick=()=>{const L=catItems();[L[idx-1],L[idx]]=[L[idx],L[idx-1]];reorder(L)};
     const br=el('button','btn ghost sm ic');br.innerHTML=ICON.r;br.title='뒤로';br.disabled=idx===list.length-1;br.onclick=()=>{const L=catItems();[L[idx+1],L[idx]]=[L[idx],L[idx+1]];reorder(L)};
-    const dl=el('button','btn danger sm','삭제');dl.onclick=()=>{if(!confirm('이 그림을 지울까요?'))return;pendingDel.push(it.src);if(it.thumb)pendingDel.push(it.thumb);if(it.view)pendingDel.push(it.view);data.items=data.items.filter(x=>x!==it);reorder(catItems())};
+    const dl=el('button','btn danger sm','삭제');dl.onclick=()=>{if(!confirm('이 그림을 지울까요?'))return;pendingDel.push(it.src);if(it.thumb)pendingDel.push(it.thumb);if(it.view)pendingDel.push(it.view);data.items=data.items.filter(x=>x!==it);sel.delete(it.id);reorder(catItems())};
     a.append(bl,dl,br);
-    c.append(th);if(ks)c.append(ks);c.append(ti,de,ctg,a);g.append(c);
+    c.append(th,zrow,cp);if(ks)c.append(ks);c.append(ti,de,ctg,a);g.append(c);
   });
 }
 $('#addImg').onclick=()=>$('#file').click();
