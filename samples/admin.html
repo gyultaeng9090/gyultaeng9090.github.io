@@ -236,7 +236,7 @@ function renderCats(){
   const a=el('button','cat add','+ 추가');a.onclick=()=>{const id='c'+rid(6);data.categories.push({id,name:'새 카테고리',sub:'Sample',desc:'',open:true,tags:[],key:'s-'+rid(6)});curCat=id;renderCats();renderCat();setDirty()};box.append(a);
 }
 function rawBase(){const [o,r]=cfg.repo.split('/');return 'https://raw.githubusercontent.com/'+o+'/'+r+'/main/'+DIR+'/'}
-const imgUrl=src=>!src?'':(DEMO||/^https?:/.test(src))?src:rawBase()+src;
+const imgUrl=src=>!src?'':(DEMO||/^https?:/.test(src))?src:rawBase()+src+(/(^|\/)t-[^/?]+\.webp$/.test(src)?'?v=2':'');
 function siteBase(){
   if(DEMO)return location.origin+location.pathname.replace(/admin\.html$/,'');
   const [o,r]=cfg.repo.split('/');

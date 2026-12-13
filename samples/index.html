@@ -255,7 +255,7 @@ const setBw=()=>{const d=window.devicePixelRatio||1;document.documentElement.sty
 const OWNER=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]:'gyultaeng9780',REPO=OWNER+'.github.io';
 const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/samples/';
 const fit=(img,it)=>{const fx=(it.fx??50)+'%',fy=(it.fy??50)+'%',z=it.zoom??1;img.style.objectPosition=fx+' '+fy;img.style.transformOrigin=fx+' '+fy;img.style.transform=z>1?'scale('+z+')':''};
-const setImg=(img,path)=>{delete img.dataset.f;img.src=path;img.onerror=()=>{if(!img.dataset.f&&!/^https?:/.test(path)){img.dataset.f=1;img.src=RAW+path}}};
+const setImg=(img,path)=>{if(/(^|\/)t-[^/?]+\.webp$/.test(path))path+='?v=2';delete img.dataset.f;img.src=path;img.onerror=()=>{if(!img.dataset.f&&!/^https?:/.test(path)){img.dataset.f=1;img.src=RAW+path}}};
 async function getData(){
   try{const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/samples/data.json?ref=main&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return await r.json()}catch(e){}
   try{const r=await fetch(RAW+'data.json?t='+Date.now());if(r.ok)return await r.json()}catch(e){}
