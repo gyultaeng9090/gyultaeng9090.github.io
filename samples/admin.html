@@ -241,19 +241,20 @@ document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{const c=cat
 $('#cSplit').onclick=()=>{const c=cat();c.split=!c.split;$('#cSplit').classList.toggle('on',c.split);renderGrid();setDirty()};
 function renderCover(){const c=cat(),v=$('#cvPrev'),u=c._coverPreview||imgUrl(c.cover);v.style.backgroundImage=u?`url("${u}")`:'';v.textContent=u?'':'없음';$('#cvDel').disabled=!u;$('#cvUp').textContent=u?'이미지 바꾸기':'이미지 올리기'}
 $('#cvUp').onclick=()=>$('#cvFile').click();
-$('#cvDel').onclick=()=>{const c=cat();if(!confirm('대표 이미지를 뺄까요?'))return;if(c.cover)pendingDel.push(c.cover);if(c.coverThumb)pendingDel.push(c.coverThumb);c.cover='';c.coverThumb='';delete c._coverPreview;renderCover();setDirty()};
+$('#cvDel').onclick=()=>{const c=cat();if(!confirm('대표 이미지를 뺄까요?'))return;if(c.cover)pendingDel.push(c.cover);if(c.coverThumb)pendingDel.push(c.coverThumb);if(c.coverView)pendingDel.push(c.coverView);c.cover='';c.coverThumb='';c.coverView='';delete c._coverPreview;renderCover();setDirty()};
 $('#cvFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const c=cat();
   const old=c.cover;c._coverPreview=URL.createObjectURL(f);renderCover();uploading++;setDirty();
   try{const {b64,ext}=await prep(f);const src='img/cover-'+Date.now().toString(36)+rid(4)+'.'+ext;
     if(!DEMO)await gh('/contents/'+DIR+'/'+src,{method:'PUT',body:JSON.stringify({message:'대표 이미지 올리기',content:b64})});
     const tb=await mkThumb(f);let ts='';if(tb){ts=src.replace(/\.[a-z]+$/,'').replace('img/','img/t-')+'.'+tb.ext;if(!DEMO)await gh('/contents/'+DIR+'/'+ts,{method:'PUT',body:JSON.stringify({message:'대표 썸네일 추가',content:tb.b64})})}
-    if(old)pendingDel.push(old);if(c.coverThumb)pendingDel.push(c.coverThumb);c.cover=src;c.coverThumb=ts}catch(err){toast('올리지 못했어요: '+err.message);delete c._coverPreview;renderCover()}
+    const vb=await mkThumb(f,1800,.88);let vs='';if(vb){vs=src.replace(/\.[a-z]+$/,'').replace('img/','img/v-')+'.'+vb.ext;if(!DEMO)await gh('/contents/'+DIR+'/'+vs,{method:'PUT',body:JSON.stringify({message:'대표 보기용 그림 추가',content:vb.b64})})}
+    if(old)pendingDel.push(old);if(c.coverThumb)pendingDel.push(c.coverThumb);if(c.coverView)pendingDel.push(c.coverView);c.cover=src;c.coverThumb=ts;c.coverView=vs}catch(err){toast('올리지 못했어요: '+err.message);delete c._coverPreview;renderCover()}
   uploading--;setDirty()};
 $('#cOpen').onclick=()=>{const c=cat();c.open=!c.open;$('#cOpen').classList.toggle('on',c.open);setDirty()};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cLink').value);toast('링크를 복사했어요')}catch(e){$('#cLink').select();toast('링크를 길게 눌러 복사해 주세요')}};
 $('#delCat').onclick=()=>{const c=cat();const n=data.items.filter(i=>i.cat===c.id).length;
   if(!confirm(`'${c.name}' 카테고리를 지울까요?`+(n?`\n안에 있는 그림 ${n}점도 함께 지워져요.`:'')))return;
-  data.items.filter(i=>i.cat===c.id).forEach(i=>{pendingDel.push(i.src);if(i.thumb)pendingDel.push(i.thumb)});
+  data.items.filter(i=>i.cat===c.id).forEach(i=>{pendingDel.push(i.src);if(i.thumb)pendingDel.push(i.thumb);if(i.view)pendingDel.push(i.view)});
   data.items=data.items.filter(i=>i.cat!==c.id);data.categories=data.categories.filter(x=>x!==c);
   curCat=data.categories[0]?.id||null;renderCats();renderCat();setDirty()};
 
@@ -299,7 +300,7 @@ function renderGrid(){
     const a=el('div','acts');
     const bl=el('button','btn ghost sm ic');bl.innerHTML=ICON.l;bl.title='앞으로';bl.disabled=idx===0;bl.onclick=()=>{const L=catItems();[L[idx-1],L[idx]]=[L[idx],L[idx-1]];reorder(L)};
     const br=el('button','btn ghost sm ic');br.innerHTML=ICON.r;br.title='뒤로';br.disabled=idx===list.length-1;br.onclick=()=>{const L=catItems();[L[idx+1],L[idx]]=[L[idx],L[idx+1]];reorder(L)};
-    const dl=el('button','btn danger sm','삭제');dl.onclick=()=>{if(!confirm('이 그림을 지울까요?'))return;pendingDel.push(it.src);if(it.thumb)pendingDel.push(it.thumb);data.items=data.items.filter(x=>x!==it);reorder(catItems())};
+    const dl=el('button','btn danger sm','삭제');dl.onclick=()=>{if(!confirm('이 그림을 지울까요?'))return;pendingDel.push(it.src);if(it.thumb)pendingDel.push(it.thumb);if(it.view)pendingDel.push(it.view);data.items=data.items.filter(x=>x!==it);reorder(catItems())};
     a.append(bl,dl,br);
     c.append(th);if(ks)c.append(ks);c.append(ti,de,ctg,a);g.append(c);
   });
@@ -317,12 +318,14 @@ $('#file').onchange=async e=>{
       if(!DEMO)await gh('/contents/'+DIR+'/'+it.src,{method:'PUT',body:JSON.stringify({message:'샘플 그림 추가',content:b64})});
       const tb=f.type==='image/gif'?null:await mkThumb(f);
       if(tb){it.thumb='img/t-'+id+'.'+tb.ext;if(!DEMO)await gh('/contents/'+DIR+'/'+it.thumb,{method:'PUT',body:JSON.stringify({message:'샘플 썸네일 추가',content:tb.b64})})}
+      const vb=f.type==='image/gif'?null:await mkThumb(f,1800,.88);
+      if(vb){it.view='img/v-'+id+'.'+vb.ext;if(!DEMO)await gh('/contents/'+DIR+'/'+it.view,{method:'PUT',body:JSON.stringify({message:'샘플 보기용 그림 추가',content:vb.b64})})}
       delete it._uploading;
     }catch(err){toast('올리지 못했어요: '+err.message);data.items=data.items.filter(x=>x!==it)}
     uploading--;setDirty();renderGrid();
   }
 };
-function mkThumb(f){return new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,720/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);let d=cv.toDataURL('image/webp',.85);if(!d.startsWith('data:image/webp'))d=cv.toDataURL('image/jpeg',.85);URL.revokeObjectURL(u);res({b64:d.split(',')[1],ext:d.startsWith('data:image/webp')?'webp':'jpg'})};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
+function mkThumb(f,max=720,q=.85){return new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);let d=cv.toDataURL('image/webp',q);if(!d.startsWith('data:image/webp'))d=cv.toDataURL('image/jpeg',q);URL.revokeObjectURL(u);res({b64:d.split(',')[1],ext:d.startsWith('data:image/webp')?'webp':'jpg'})};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
 function prep(f){return new Promise((res,rej)=>{
   const ext0=(f.name.split('.').pop()||'').toLowerCase();
   const fr=new FileReader();fr.onerror=()=>rej(new Error('파일을 읽지 못했어요'));

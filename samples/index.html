@@ -71,7 +71,7 @@ h1 em{font-style:normal;color:var(--y);display:block}
 .lb button{border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .lb svg{display:block}
 .st{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:40px 96px;min-width:0}
-.st img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.22);display:block}
+.st img{transition:filter .25s;max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.22);display:block}
 .nav{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.75)}
 .nav.l{left:24px}.nav.r{right:24px}
 .side{position:relative;width:380px;flex:none;padding:70px 32px 32px;background:rgba(250,247,253,.85);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-left:1px solid rgba(255,255,255,.9);display:flex;flex-direction:column;gap:14px;min-height:0}
@@ -262,7 +262,7 @@ async function load(){
   document.title=(cat.name||'')+' 커미션 샘플 · 귤탱';
   all=(data.items||[]).filter(i=>i.cat===cat.id).sort((a,b)=>a.order-b.order);
   const wrap=el('div','wrap'),aside=el('aside');
-  if(cat.cover){const cv=el('img','cover');setImg(cv,cat.coverThumb||cat.cover);cv.alt='';cv.onclick=()=>openLb([{src:cat.cover,title:cat.name,desc:cat.desc}],0,true);aside.append(cv)}
+  if(cat.cover){const cv=el('img','cover');setImg(cv,cat.coverThumb||cat.cover);cv.alt='';cv.onclick=()=>openLb([{src:cat.cover,view:cat.coverView,thumb:cat.coverThumb,title:cat.name,desc:cat.desc}],0,true);aside.append(cv)}
   aside.append(el('div','logo','@UuuuUuuu9090'));
   aside.append(el('span','badge'+(cat.open?'':' off'),cat.open?'신청 가능':'신청 마감'));
   const h=el('h1');
@@ -310,7 +310,7 @@ function drawBody(){
   body.append(hv);
 }
 function openLb(list,i,single){lbList=list;cur=(i+list.length)%list.length;const it=list[cur];const wide=kindOf(it)==='header';
-  setImg($('#lbi'),it.src);$('#lbi').alt=it.title||'';
+  showBig(it);[1,-1].forEach(k=>{const n=list[(cur+k+list.length)%list.length];if(n&&n!==it)preload(n.view||n.src)});$('#lbi').alt=it.title||'';
   $('#lbn').textContent=single?'대표 이미지':(wide?'헤더 ':'')+String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
   $('#lbt').textContent=it.title||'';$('#lbd').textContent=it.desc||'';
   const c=$('#lbc');c.replaceChildren();(it.tags||[]).forEach(t=>c.append(el('span','chip',t)));c.style.display=(it.tags||[]).length?'':'none';
@@ -320,6 +320,11 @@ function openLb(list,i,single){lbList=list;cur=(i+list.length)%list.length;const
   list.forEach((x,j)=>{const m=el('img',j===cur?'on':'');setImg(m,x.thumb||x.src);m.loading='lazy';m.alt='';m.style.objectPosition=(x.fx??50)+'% '+(x.fy??50)+'%';m.onclick=()=>openLb(list,j);s.append(m)});
   const on=s.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'});
   $('#lb').classList.add('on')}
+let bigTok=0;const cache={};
+function preload(path){if(!path||cache[path])return cache[path];cache[path]=new Promise(res=>{const im=new Image();im.decoding='async';im.onload=()=>res(im.src);im.onerror=()=>{if(/^https?:/.test(path)){res(null);return}const r=new Image();r.onload=()=>res(r.src);r.onerror=()=>res(null);r.src=RAW+path};im.src=path});return cache[path]}
+function showBig(it){const tok=++bigTok,el=$('#lbi'),big=it.view||it.src;
+  if(it.thumb&&it.thumb!==big){setImg(el,it.thumb);el.style.filter='blur(6px)'}else{el.style.filter=''}
+  preload(big).then(u=>{if(tok!==bigTok)return;if(u){el.onerror=null;el.src=u}el.style.filter=''})}
 const closeLb=()=>$('#lb').classList.remove('on');
 $('#lbx').onclick=closeLb;$('#lbp').onclick=()=>openLb(lbList,cur-1);$('#lbr').onclick=()=>openLb(lbList,cur+1);
 $('#lb').onclick=e=>{if(e.target.classList.contains('st'))closeLb()};

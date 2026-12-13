@@ -24,7 +24,8 @@
    ],
    "cover": "img/cover-mxm6izmf6xsk.png",
    "key": "gyultaengrough",
-   "coverThumb": "img/t-cover-mxm6izmf6xsk.webp"
+   "coverThumb": "img/t-cover-mxm6izmf6xsk.webp",
+   "coverView": "img/v-cover-mxm6izmf6xsk.webp"
   },
   {
    "id": "pepero",
@@ -37,7 +38,8 @@
    "tags": [],
    "cover": "img/cover-mxm7e1ockatn.png",
    "key": "pepero-uzo0",
-   "coverThumb": "img/t-cover-mxm7e1ockatn.webp"
+   "coverThumb": "img/t-cover-mxm7e1ockatn.webp",
+   "coverView": "img/v-cover-mxm7e1ockatn.webp"
   },
   {
    "id": "halloween",
@@ -50,7 +52,8 @@
    "tags": [],
    "cover": "img/cover-mxm7dtnppfrm.png",
    "key": "halloween-lc3e",
-   "coverThumb": "img/t-cover-mxm7dtnppfrm.webp"
+   "coverThumb": "img/t-cover-mxm7dtnppfrm.webp",
+   "coverView": "img/v-cover-mxm7dtnppfrm.webp"
   }
  ],
  "items": [
@@ -70,7 +73,8 @@
     "깔끔",
     "얇은선"
    ],
-   "thumb": "img/t-mxm6laqfff6l.webp"
+   "thumb": "img/t-mxm6laqfff6l.webp",
+   "view": "img/v-mxm6laqfff6l.webp"
   },
   {
    "id": "mxm6m4zsols9",
@@ -89,7 +93,8 @@
     "깔끔",
     "얇은선"
    ],
-   "thumb": "img/t-mxm6m4zsols9.webp"
+   "thumb": "img/t-mxm6m4zsols9.webp",
+   "view": "img/v-mxm6m4zsols9.webp"
   },
   {
    "id": "mxm6mwjqz0hz",
@@ -106,7 +111,8 @@
     "얇은선",
     "깔끔"
    ],
-   "thumb": "img/t-mxm6mwjqz0hz.webp"
+   "thumb": "img/t-mxm6mwjqz0hz.webp",
+   "view": "img/v-mxm6mwjqz0hz.webp"
   },
   {
    "id": "mxm6p2x0992x",
@@ -124,7 +130,8 @@
     "깔끔",
     "얇은선"
    ],
-   "thumb": "img/t-mxm6p2x0992x.webp"
+   "thumb": "img/t-mxm6p2x0992x.webp",
+   "view": "img/v-mxm6p2x0992x.webp"
   },
   {
    "id": "mxm6q1a4andz",
@@ -141,7 +148,8 @@
     "두꺼운선",
     "거친느낌"
    ],
-   "thumb": "img/t-mxm6q1a4andz.webp"
+   "thumb": "img/t-mxm6q1a4andz.webp",
+   "view": "img/v-mxm6q1a4andz.webp"
   },
   {
    "id": "mxm6rd0gzelr",
@@ -159,7 +167,8 @@
     "두꺼운선",
     "깔끔"
    ],
-   "thumb": "img/t-mxm6rd0gzelr.webp"
+   "thumb": "img/t-mxm6rd0gzelr.webp",
+   "view": "img/v-mxm6rd0gzelr.webp"
   },
   {
    "id": "mxm6rqu9a2en",
@@ -176,7 +185,8 @@
     "깔끔",
     "허벅지"
    ],
-   "thumb": "img/t-mxm6rqu9a2en.webp"
+   "thumb": "img/t-mxm6rqu9a2en.webp",
+   "view": "img/v-mxm6rqu9a2en.webp"
   },
   {
    "id": "mxm6s744chly",
@@ -194,7 +204,8 @@
     "깔끔",
     "흉상"
    ],
-   "thumb": "img/t-mxm6s744chly.webp"
+   "thumb": "img/t-mxm6s744chly.webp",
+   "view": "img/v-mxm6s744chly.webp"
   },
   {
    "id": "mxm6sb8lzxd9",
@@ -210,7 +221,8 @@
     "두꺼운선",
     "반신"
    ],
-   "thumb": "img/t-mxm6sb8lzxd9.webp"
+   "thumb": "img/t-mxm6sb8lzxd9.webp",
+   "view": "img/v-mxm6sb8lzxd9.webp"
   },
   {
    "id": "mxm6scpfggnm",
@@ -225,7 +237,8 @@
    "tags": [
     "흉상"
    ],
-   "thumb": "img/t-mxm6scpfggnm.webp"
+   "thumb": "img/t-mxm6scpfggnm.webp",
+   "view": "img/v-mxm6scpfggnm.webp"
   },
   {
    "id": "mxm6sevj81zx",
@@ -241,7 +254,8 @@
     "허벅지",
     "거친느낌"
    ],
-   "thumb": "img/t-mxm6sevj81zx.webp"
+   "thumb": "img/t-mxm6sevj81zx.webp",
+   "view": "img/v-mxm6sevj81zx.webp"
   },
   {
    "id": "mxm6uo2o9cks",
@@ -258,7 +272,8 @@
     "두꺼운선",
     "흉상"
    ],
-   "thumb": "img/t-mxm6uo2o9cks.webp"
+   "thumb": "img/t-mxm6uo2o9cks.webp",
+   "view": "img/v-mxm6uo2o9cks.webp"
   },
   {
    "id": "mxm6vle6o1qg",
@@ -270,7 +285,8 @@
    "fx": 60,
    "fy": 57,
    "order": 0,
-   "thumb": "img/t-mxm6vle6o1qg.webp"
+   "thumb": "img/t-mxm6vle6o1qg.webp",
+   "view": "img/v-mxm6vle6o1qg.webp"
   },
   {
    "id": "mxm6vnfizppw",
@@ -288,7 +304,8 @@
     "허리",
     "얇은선"
    ],
-   "thumb": "img/t-mxm6vnfizppw.webp"
+   "thumb": "img/t-mxm6vnfizppw.webp",
+   "view": "img/v-mxm6vnfizppw.webp"
   },
   {
    "id": "mxm6vpfp6pt8",
@@ -305,7 +322,8 @@
     "깔끔",
     "두꺼운선"
    ],
-   "thumb": "img/t-mxm6vpfp6pt8.webp"
+   "thumb": "img/t-mxm6vpfp6pt8.webp",
+   "view": "img/v-mxm6vpfp6pt8.webp"
   },
   {
    "id": "mxm6vsy5q9kt",
@@ -317,7 +335,8 @@
    "fx": 50,
    "fy": 50,
    "order": 15,
-   "thumb": "img/t-mxm6vsy5q9kt.webp"
+   "thumb": "img/t-mxm6vsy5q9kt.webp",
+   "view": "img/v-mxm6vsy5q9kt.webp"
   },
   {
    "id": "mxm6z496rrds",
@@ -334,7 +353,8 @@
     "얇은선",
     "깔끔"
    ],
-   "thumb": "img/t-mxm6z496rrds.webp"
+   "thumb": "img/t-mxm6z496rrds.webp",
+   "view": "img/v-mxm6z496rrds.webp"
   },
   {
    "id": "mxm6zarlbai6",
@@ -351,7 +371,8 @@
     "두꺼운선",
     "깔끔"
    ],
-   "thumb": "img/t-mxm6zarlbai6.webp"
+   "thumb": "img/t-mxm6zarlbai6.webp",
+   "view": "img/v-mxm6zarlbai6.webp"
   },
   {
    "id": "mxm6zi7ocg7z",
@@ -368,7 +389,8 @@
     "깔끔",
     "단색추가"
    ],
-   "thumb": "img/t-mxm6zi7ocg7z.webp"
+   "thumb": "img/t-mxm6zi7ocg7z.webp",
+   "view": "img/v-mxm6zi7ocg7z.webp"
   },
   {
    "id": "mxm6zy9e1h6u",
@@ -385,7 +407,8 @@
     "두꺼운선",
     "흉상"
    ],
-   "thumb": "img/t-mxm6zy9e1h6u.webp"
+   "thumb": "img/t-mxm6zy9e1h6u.webp",
+   "view": "img/v-mxm6zy9e1h6u.webp"
   },
   {
    "id": "mxm700dwnfc3",
@@ -402,7 +425,8 @@
     "얇은선",
     "깔끔"
    ],
-   "thumb": "img/t-mxm700dwnfc3.webp"
+   "thumb": "img/t-mxm700dwnfc3.webp",
+   "view": "img/v-mxm700dwnfc3.webp"
   },
   {
    "id": "mxm701pq6iop",
@@ -419,7 +443,8 @@
     "두꺼운선",
     "깔끔"
    ],
-   "thumb": "img/t-mxm701pq6iop.webp"
+   "thumb": "img/t-mxm701pq6iop.webp",
+   "view": "img/v-mxm701pq6iop.webp"
   },
   {
    "id": "mxm703su5hn3",
@@ -436,7 +461,8 @@
     "두꺼운선",
     "깔끔"
    ],
-   "thumb": "img/t-mxm703su5hn3.webp"
+   "thumb": "img/t-mxm703su5hn3.webp",
+   "view": "img/v-mxm703su5hn3.webp"
   },
   {
    "id": "mxm705w3g5po",
@@ -453,7 +479,8 @@
     "얇은선",
     "깔끔"
    ],
-   "thumb": "img/t-mxm705w3g5po.webp"
+   "thumb": "img/t-mxm705w3g5po.webp",
+   "view": "img/v-mxm705w3g5po.webp"
   },
   {
    "id": "mxm707evg1w8",
@@ -469,7 +496,8 @@
     "거친느낌",
     "흉상"
    ],
-   "thumb": "img/t-mxm707evg1w8.webp"
+   "thumb": "img/t-mxm707evg1w8.webp",
+   "view": "img/v-mxm707evg1w8.webp"
   },
   {
    "id": "mxm708vga2m3",
@@ -486,7 +514,8 @@
     "깔끔",
     "흉상"
    ],
-   "thumb": "img/t-mxm708vga2m3.webp"
+   "thumb": "img/t-mxm708vga2m3.webp",
+   "view": "img/v-mxm708vga2m3.webp"
   },
   {
    "id": "mxm70acwy1ze",
@@ -504,7 +533,8 @@
     "단색추가",
     "흉상"
    ],
-   "thumb": "img/t-mxm70acwy1ze.webp"
+   "thumb": "img/t-mxm70acwy1ze.webp",
+   "view": "img/v-mxm70acwy1ze.webp"
   },
   {
    "id": "mxm70bwtlehd",
@@ -521,7 +551,8 @@
     "거친느낌",
     "흉상"
    ],
-   "thumb": "img/t-mxm70bwtlehd.webp"
+   "thumb": "img/t-mxm70bwtlehd.webp",
+   "view": "img/v-mxm70bwtlehd.webp"
   },
   {
    "id": "mxm70d5x3rqx",
@@ -538,7 +569,8 @@
     "흉상",
     "두꺼운선"
    ],
-   "thumb": "img/t-mxm70d5x3rqx.webp"
+   "thumb": "img/t-mxm70d5x3rqx.webp",
+   "view": "img/v-mxm70d5x3rqx.webp"
   },
   {
    "id": "mxm70fbe56s2",
@@ -555,7 +587,8 @@
     "두꺼운선",
     "깔끔"
    ],
-   "thumb": "img/t-mxm70fbe56s2.webp"
+   "thumb": "img/t-mxm70fbe56s2.webp",
+   "view": "img/v-mxm70fbe56s2.webp"
   },
   {
    "id": "mxm7hpzhet0z",
@@ -568,7 +601,8 @@
    "fx": 50,
    "fy": 50,
    "order": 0,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7hpzhet0z.webp"
   },
   {
    "id": "mxm7hsa4f06p",
@@ -581,7 +615,8 @@
    "fx": 50,
    "fy": 50,
    "order": 1,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7hsa4f06p.webp"
   },
   {
    "id": "mxm7i15jgbob",
@@ -594,7 +629,8 @@
    "fx": 50,
    "fy": 50,
    "order": 2,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7i15jgbob.webp"
   },
   {
    "id": "mxm7i38bbrwg",
@@ -607,7 +643,8 @@
    "fx": 50,
    "fy": 50,
    "order": 3,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7i38bbrwg.webp"
   },
   {
    "id": "mxm7i78idlby",
@@ -620,7 +657,8 @@
    "fx": 50,
    "fy": 50,
    "order": 4,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7i78idlby.webp"
   },
   {
    "id": "mxm7i9djvqbw",
@@ -633,7 +671,8 @@
    "fx": 50,
    "fy": 50,
    "order": 5,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7i9djvqbw.webp"
   },
   {
    "id": "mxm7idoc0k6t",
@@ -646,7 +685,8 @@
    "fx": 50,
    "fy": 50,
    "order": 6,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7idoc0k6t.webp"
   },
   {
    "id": "mxm7iftmofgl",
@@ -659,7 +699,8 @@
    "fx": 50,
    "fy": 50,
    "order": 7,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7iftmofgl.webp"
   },
   {
    "id": "mxm7iji9m32i",
@@ -672,7 +713,8 @@
    "fx": 50,
    "fy": 50,
    "order": 8,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7iji9m32i.webp"
   },
   {
    "id": "mxm7ip0hmx4v",
@@ -685,7 +727,8 @@
    "fx": 50,
    "fy": 50,
    "order": 9,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7ip0hmx4v.webp"
   },
   {
    "id": "mxm7iupufg2c",
@@ -698,7 +741,8 @@
    "fx": 50,
    "fy": 50,
    "order": 10,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7iupufg2c.webp"
   },
   {
    "id": "mxm7j0dyswlt",
@@ -711,7 +755,8 @@
    "fx": 50,
    "fy": 50,
    "order": 11,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7j0dyswlt.webp"
   },
   {
    "id": "mxm7j2f4zc6n",
@@ -724,7 +769,8 @@
    "fx": 50,
    "fy": 50,
    "order": 12,
-   "tags": []
+   "tags": [],
+   "view": "img/v-mxm7j2f4zc6n.webp"
   }
  ]
 }
