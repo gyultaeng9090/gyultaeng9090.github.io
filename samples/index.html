@@ -198,7 +198,7 @@ body.blood{--y:#C4303A;--p:#E5DCDD;--ink:#EDE6E7;--sub:#BDB2B4;--mute:#9C9093;--
   background:radial-gradient(ellipse at 85% 0%,rgba(150,24,34,.32),transparent 45%),radial-gradient(ellipse at 0% 100%,rgba(130,20,30,.3),transparent 50%),#3A3437}
 body.blood:before{content:'';position:fixed;pointer-events:none;z-index:0;right:-90px;top:-120px;width:560px;height:560px;background:url(img/bl-splat2.webp) center/contain no-repeat;opacity:.42;transform:rotate(18deg)}
 body.blood:after{content:'';position:fixed;pointer-events:none;z-index:0;left:38%;bottom:-160px;width:420px;height:420px;background:url(img/bl-splat4.webp) center/contain no-repeat;opacity:.26;transform:rotate(-30deg)}
-.blood aside{background:rgba(255,245,246,.09);border-color:rgba(196,48,58,.22);backdrop-filter:blur(14px)}
+.blood aside{background:linear-gradient(rgba(255,245,246,.09),rgba(255,245,246,.09)),url(img/bl-splat3f.webp) -70px calc(100% + 60px)/300px 300px no-repeat;border-color:rgba(196,48,58,.22);backdrop-filter:blur(14px)}
 .blood .logo{color:#B6A6A9}
 .blood .badge{background:#9E1C26;color:#F6ECEC}.blood .badge.off{background:#4A3F42;color:#BDB2B4}
 .blood h1{color:#F1E9EA}
@@ -216,11 +216,10 @@ body.blood:after{content:'';position:fixed;pointer-events:none;z-index:0;left:38
 .blood .side .lab{border-color:rgba(196,48,58,.3)}
 .blood .th img.on{outline-color:#C4303A}
 .blood .nav{box-shadow:inset 0 0 0 1px rgba(196,48,58,.45)}
-.blood .wrap{position:relative;z-index:1}
-.blood .wrap:after{content:'';position:absolute;pointer-events:none;z-index:3;right:-40px;top:-60px;width:300px;height:300px;background:url(img/bl-splat1.webp) center/contain no-repeat;opacity:.4;transform:rotate(-12deg)}
-.blood aside:after{content:'';position:absolute;pointer-events:none;left:-50px;bottom:-40px;width:280px;height:280px;background:url(img/bl-splat3.webp) center/contain no-repeat;opacity:.28;transform:rotate(40deg);z-index:0}
+.blood .wrap{position:relative;z-index:1;overflow:hidden}
+.blood .wrap:after{content:'';position:absolute;pointer-events:none;z-index:3;right:0;top:-60px;width:300px;height:300px;background:url(img/bl-splat1.webp) center/contain no-repeat;opacity:.4;transform:rotate(-12deg)}
 .blood aside>*{position:relative;z-index:1}
-@media (max-width:900px){.blood .wrap:after{width:200px;height:200px;right:-30px;top:-40px}}
+@media (max-width:900px){body.blood{overflow-x:hidden}.blood .wrap:after{width:200px;height:200px;right:0;top:-40px}}
 @media (max-width:900px){body.blood:before{width:360px;height:360px;right:-80px;top:-90px}body.blood:after{display:none}}
 
 /* ── 할로윈 타입 ── */
