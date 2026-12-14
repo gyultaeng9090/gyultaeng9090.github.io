@@ -250,12 +250,12 @@ function renderCat(){
   $('#cOpen').classList.toggle('on',!!c.open);
   document.querySelectorAll('#theme button').forEach(b=>b.classList.toggle('on',(c.theme||'light')===b.dataset.t));
   $('#cSplit').classList.toggle('on',!!c.split);renderCover();
-  $('#cLink').value=siteBase()+'?c='+encodeURIComponent(c.key);
+  $('#cLink').value=siteBase()+encodeURIComponent(c.key);
   renderTags();renderGrid();
 }
 const bind=(s,k,after)=>$(s).addEventListener('input',e=>{const c=cat();if(!c)return;c[k]=e.target.value;if(after)after();setDirty()});
 bind('#cName','name',renderCats);bind('#cSub','sub');bind('#cDesc','desc');
-bind('#cKey','key',()=>{const c=cat();c.key=c.key.replace(/[^a-zA-Z0-9_-]/g,'');$('#cKey').value=c.key;$('#cLink').value=siteBase()+'?c='+c.key});
+bind('#cKey','key',()=>{const c=cat();c.key=c.key.replace(/[^a-zA-Z0-9_-]/g,'');$('#cKey').value=c.key;$('#cLink').value=siteBase()+c.key});
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{const c=cat();if(!c)return;c.theme=b.dataset.t;document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));setDirty()});
 $('#cSplit').onclick=()=>{const c=cat();c.split=!c.split;$('#cSplit').classList.toggle('on',c.split);renderGrid();setDirty()};
 function renderCover(){const c=cat(),v=$('#cvPrev'),u=c._coverPreview||imgUrl(c.cover);v.style.backgroundImage=u?`url("${u}")`:'';v.textContent=u?'':'없음';$('#cvDel').disabled=!u;$('#cvUp').textContent=u?'이미지 바꾸기':'이미지 올리기'}
@@ -391,6 +391,21 @@ function prep(f){return new Promise((res,rej)=>{
     im.onerror=()=>rej(new Error('그림 파일이 아니에요'));im.src=url};
   fr.readAsDataURL(f)})}
 
+
+const OG_IDS=['rough','pepero','halloween'];
+const esc=t=>String(t||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function pvHtml(c){
+  const base=siteBase(),title=esc((c.name||'')+(c.sub?' '+c.sub.trim():'')+' 커미션 샘플 · 귤탱');
+  const img=OG_IDS.includes(c.id)?base+'img/og-'+c.id+'.png?v=1':(c.cover?base+c.cover:'');
+  const to='./?c='+encodeURIComponent(c.key);
+  return '<!doctype html>\n<html lang="ko"><head><meta charset="utf-8">\n<title>'+title+'</title>\n<meta property="og:type" content="website">\n<meta property="og:title" content="'+title+'">\n<meta property="og:description" content="귤탱 @UuuuUuuu9090 커미션 샘플">\n<meta property="og:url" content="'+base+encodeURIComponent(c.key)+'">\n'+(img?'<meta property="og:image" content="'+img+'">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:image" content="'+img+'">\n':'')+'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+title+'">\n<meta http-equiv="refresh" content="0;url='+to+'">\n<script>location.replace("'+to+'"+location.hash)<\/script>\n</head><body></body></html>\n';
+}
+async function writePreviews(){
+  for(const c of data.categories){if(!c.key)continue;
+    const path='/contents/'+DIR+'/'+encodeURIComponent(c.key)+'.html',html=pvHtml(c);
+    try{const f=await gh(path);if(f&&utf8b64(f.content)===html)continue;
+      await gh(path,{method:'PUT',body:JSON.stringify({message:'링크 미리보기 갱신',content:b64utf8(html),...(f?{sha:f.sha}:{})})})}catch(e){}}
+}
 $('#save').onclick=async()=>{
   $('#save').disabled=true;$('#save').textContent='저장 중…';
   const d=new Date();data.updated=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0');
@@ -399,6 +414,7 @@ $('#save').onclick=async()=>{
     if(!DEMO){
       const r=await gh('/contents/'+DIR+'/data.json',{method:'PUT',body:JSON.stringify({message:'샘플 정보 저장',content:b64utf8(JSON.stringify(clean,null,1)),...(dataSha?{sha:dataSha}:{})})});
       dataSha=r.content.sha;
+      await writePreviews();
       for(const src of pendingDel){if(!src)continue;try{const f=await gh('/contents/'+DIR+'/'+src);if(f)await gh('/contents/'+DIR+'/'+src,{method:'DELETE',body:JSON.stringify({message:'샘플 그림 삭제',sha:f.sha})})}catch(e){}}
     }
     pendingDel=[];setDirty(false);toast('저장했어요 · 사이트에는 1분쯤 뒤에 보여요');
