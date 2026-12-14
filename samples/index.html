@@ -154,6 +154,45 @@ body.pepero:after{content:'';position:fixed;inset:12px;border:2px dashed rgba(25
 .pepero .x{background:#FDE7EE;color:#6B4630}
 .pepero .th img.on{outline-color:#8A5F45}
 
+/* ── 케이크 타입 ── */
+body.cake{--y:#C9A27E;--p:#A0929A;--ink:#8A7C83;--sub:#968890;--mute:#B5A9AF;--line:#E6DDE1;--sb:#D6CAD0;--sbt:rgba(255,255,255,.6);
+  background:radial-gradient(circle at 8% 8%,rgba(236,226,231,.7),transparent 30%),radial-gradient(circle at 94% 92%,rgba(240,231,222,.8),transparent 32%),#FCFBF9;background-attachment:fixed}
+.cake aside{overflow:visible;background:url(img/paper-tex.webp) 40% 35%/320% auto,#FBF8F4;background-blend-mode:soft-light,normal;
+  border:0;border-radius:3px;box-shadow:0 2px 5px rgba(140,120,130,.10),0 14px 34px rgba(140,120,130,.16);backdrop-filter:none}
+.cake aside:before,.cake aside:after{content:'';position:absolute;width:112px;height:30px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(252,252,253,.52));box-shadow:0 1px 3px rgba(120,110,115,.09),inset 0 0 0 1px rgba(220,215,218,.3);pointer-events:none;z-index:3}
+.cake aside:before{left:-38px;top:6px;transform:rotate(-38deg)}
+.cake aside:after{right:-36px;bottom:10px;transform:rotate(-30deg)}
+.cake .cvw{border-radius:10px;box-shadow:0 2px 6px rgba(150,130,140,.12),0 10px 24px rgba(150,130,140,.14)}
+.cake .cover{border-radius:10px}
+.cake .logo{color:#A99AA2}
+.cake .badge{background:#fff;color:#8F8188;border:2px solid #B3A5AC;padding:0 12px 1px}
+.cake .badge.off{background:#F1ECEE;color:#B5A9AF}
+.cake h1{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:31px;line-height:38px;letter-spacing:0;color:#A1959B;text-shadow:0 0 1px #fff,0 0 2px #fff,0 0 3px rgba(255,255,255,.9)}
+.cake h1 em{color:#B9ADB3;font-size:22px;line-height:28px;margin-top:4px}
+.cake .desc{font-family:Jua,Pretendard,sans-serif;font-size:14.5px;line-height:26px;color:#A79BA1}
+.cake .hr{height:0;background:none;border-top:2px dashed #E2D8DC}
+.cake .row span{color:#B5A9AF}.cake .row b{color:#8F8188}
+.cake .tag{background:#fff;border:2px solid #E7DEE2;color:#9A8C93;backdrop-filter:none}
+.cake .tag:hover{background:#FBF8F9}
+.cake .tag.on,.cake .seg button.on{background:#A3959C;border-color:#A3959C;color:#fff}
+.cake .seg{background:#fff;border:2px solid #E7DEE2}
+.cake .seg button{color:#B3A6AC}
+.cake .vsep{background:#E7DEE2}
+.cake .thumb{border:0;background:#fff;border-radius:10px;box-shadow:0 2px 6px rgba(150,130,140,.10),0 10px 22px rgba(150,130,140,.14)}
+.cake .card:hover .thumb{box-shadow:0 3px 8px rgba(150,130,140,.14),0 16px 30px rgba(150,130,140,.2)}
+.cake .cap{color:#8F8188}
+.cake .chip{background:#F3ECEF;color:#8F8188}
+.cake .lb{background:rgba(250,247,244,.62)}
+.cake .nav{background:#fff;color:#8F8188;box-shadow:0 0 0 2px #C9BDC3}
+.cake .st img{border-radius:10px;box-shadow:0 3px 8px rgba(150,130,140,.14),0 20px 40px rgba(150,130,140,.22)}
+.cake .side{background:#F7F1EA;border-left:0;box-shadow:-10px 0 30px rgba(150,130,140,.12)}
+.cake .side h2{font-family:Jua,Pretendard,sans-serif;font-weight:400;color:#8F8188}
+.cake .side .lab{border-bottom:2px dashed #E2D8DC}
+.cake .x{background:#EFE7EA;color:#8F8188}
+.cake .th img.on{outline-color:#A3959C}
+@media (max-height:760px) and (min-width:901px){.cake aside{overflow:auto}.cake aside:before,.cake aside:after{display:none}}
+@media (max-width:900px){.cake aside:before{left:-32px;top:-2px;width:96px;height:26px}.cake aside:after{right:-30px;bottom:-12px;width:96px;height:26px}.cake .wrap{overflow:hidden}}
+
 /* ── 할로윈 타입 ── */
 body.halloween{--y:#E9DFA8;--p:#F1F0EE;--ink:#F1F0EE;--sub:#CFCDCA;--mute:#A09E9B;--line:rgba(255,255,255,.18);--sb:rgba(255,255,255,.3);--sbt:rgba(255,255,255,.06);
   background:radial-gradient(circle at 95% 6%,rgba(236,228,176,.6) 0,rgba(236,228,176,.42) 6.5%,rgba(236,228,176,.12) 9%,transparent 20%),radial-gradient(circle at 88% 90%,rgba(255,255,255,.07),transparent 40%),#3C3C3F}
@@ -275,7 +314,7 @@ body.halloween:after{content:'';position:fixed;inset:0;pointer-events:none;
 <script>
 const $=s=>document.querySelector(s);
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
-const THEMES=['dark','pepero','halloween'];
+const THEMES=['dark','pepero','halloween','cake'];
 const setBw=()=>{const d=window.devicePixelRatio||1;document.documentElement.style.setProperty('--bw',(Math.max(1,Math.round(2*d))/d)+'px')};setBw();addEventListener('resize',setBw);
 const OWNER=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]:'gyultaeng9780',REPO=OWNER+'.github.io';
 const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/samples/';
@@ -307,6 +346,7 @@ async function load(){
   if(cat.theme==='pepero'||cat.theme==='halloween'){const t=cat.sub||cat.name||'';const fx=el('span','fx notranslate',t);fx.translate=false;fx.dataset.text=t;const f=el('span','f');
     if(cat.theme==='pepero'){[...t.toUpperCase()].forEach(ch=>{const sp=el('span','',ch);const c=ch==='S'?'dh':ch==='L'?'dl':'NAY'.includes(ch)?'dp':'';if(c)sp.className=c;f.append(sp)})}else f.textContent=t;
     fx.append(f);h.className='fxh';h.append(fx);h.style.boxSizing='border-box';new ResizeObserver(()=>{h.style.height='';const r=h.getBoundingClientRect().height;if(r)h.style.height=Math.ceil(r-.01)+'px'}).observe(fx)}
+  else if(cat.theme==='cake'){h.append(document.createTextNode(cat.sub||cat.name||''))}
   else{h.append(document.createTextNode(cat.name||''));if(cat.sub)h.append(el('em','',cat.sub))}
   aside.append(h);
   if(cat.desc)aside.append(el('p','desc',cat.desc));

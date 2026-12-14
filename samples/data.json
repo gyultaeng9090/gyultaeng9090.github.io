@@ -64,12 +64,14 @@
   },
   {
    "id": "cq62y1g",
-   "name": "새 카테고리",
-   "sub": "Sample",
-   "desc": "",
+   "name": "케이크",
+   "sub": "폭신 생크림 케이크",
+   "desc": "2인 고정\n\n[ 변형 가능한 파츠 ]\n■ 크림(색상)   ■ 리본장식(색상)\n■ 비즈(색상)   ■ 초콜릿(색상)\n■ 과일(종류)",
    "open": true,
    "tags": [],
-   "key": "s-3buome"
+   "key": "gyultaengcake",
+   "theme": "cake",
+   "split": false
   }
  ],
  "items": [
