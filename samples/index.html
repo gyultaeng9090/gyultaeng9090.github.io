@@ -366,7 +366,7 @@ const $=s=>document.querySelector(s);
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const THEMES=['dark','pepero','halloween','cake','blood','beast'];
 const setBw=()=>{const d=window.devicePixelRatio||1;document.documentElement.style.setProperty('--bw',(Math.max(1,Math.round(2*d))/d)+'px')};setBw();addEventListener('resize',setBw);
-const OWNER=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]:'gyultaeng9780',REPO=OWNER+'.github.io';
+const OWNER=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]:'gyultaeng9090',REPO=OWNER+'.github.io';
 const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/samples/';
 const fit=(img,it)=>{const fx=(it.fx??50)+'%',fy=(it.fy??50)+'%',z=it.zoom??1;img.style.objectPosition=fx+' '+fy;img.style.transformOrigin=fx+' '+fy;img.style.transform=z>1?'scale('+z+')':''};
 const setImg=(img,path)=>{if(/(^|\/)t-[^/?]+\.webp$/.test(path))path+='?v=2';delete img.dataset.f;img.src=path;img.onerror=()=>{if(!img.dataset.f&&!/^https?:/.test(path)){img.dataset.f=1;img.src=RAW+path}}};

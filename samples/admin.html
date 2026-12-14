@@ -139,7 +139,7 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
 <div id="login">
   <div class="box glass">
     <h1>샘플 관리</h1>
-    <div class="field"><label>깃허브 저장소</label><input class="inp" id="repo" value="gyultaeng9780/gyultaeng9780.github.io"></div>
+    <div class="field"><label>깃허브 저장소</label><input class="inp" id="repo" value="gyultaeng9090/gyultaeng9090.github.io"></div>
     <div class="field"><label>토큰</label><input class="inp" id="token" type="password" placeholder="github_pat_로 시작하는 토큰"></div>
     <button class="btn pri" id="go">들어가기</button>
     <div class="err" id="err"></div>
@@ -198,7 +198,9 @@ const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt
 const DEMO=new URLSearchParams(location.search).has('demo');
 const API='https://api.github.com';
 const DIR='samples';
-let cfg={repo:localStorage.getItem('sg_repo')||'gyultaeng9780/gyultaeng9780.github.io',token:localStorage.getItem('sg_token')||''};
+const HOST_REPO=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]+'/'+location.hostname:'gyultaeng9090/gyultaeng9090.github.io';
+let _sr=localStorage.getItem('sg_repo');if(_sr&&/gyultaeng9780/i.test(_sr)){_sr=HOST_REPO;try{localStorage.setItem('sg_repo',_sr)}catch(e){}}
+let cfg={repo:_sr||HOST_REPO,token:localStorage.getItem('sg_token')||''};
 let data=null,dataSha=null,curCat=null,dirty=false,pendingDel=[],uploading=0;
 const rid=n=>Math.random().toString(36).slice(2,2+n);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
