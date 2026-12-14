@@ -75,6 +75,30 @@
    "cover": "img/cover-mxnfeutw3a48.png",
    "coverThumb": "img/t-cover-mxnfeutw3a48.webp",
    "coverView": "img/v-cover-mxnfeutw3a48.webp"
+  },
+  {
+   "id": "gnjzwql",
+   "name": "유혈타입",
+   "sub": "",
+   "desc": "",
+   "open": true,
+   "theme": "dark",
+   "split": false,
+   "tags": [],
+   "cover": "",
+   "key": "gyultaengblood"
+  },
+  {
+   "id": "tywm4sd",
+   "name": "인외타입",
+   "sub": "",
+   "desc": "",
+   "open": true,
+   "theme": "light",
+   "split": false,
+   "tags": [],
+   "cover": "",
+   "key": "gyultaengnonhuman"
   }
  ],
  "items": [
