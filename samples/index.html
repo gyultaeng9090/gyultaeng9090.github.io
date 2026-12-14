@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" translate="no" class="notranslate">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>귤탱 커미션 샘플</title>
@@ -289,7 +290,7 @@ async function load(){
   aside.append(el('div','logo','@UuuuUuuu9090'));
   aside.append(el('span','badge'+(cat.open?'':' off'),cat.open?'신청 가능':'신청 마감'));
   const h=el('h1');
-  if(cat.theme==='pepero'||cat.theme==='halloween'){const t=cat.sub||cat.name||'';const fx=el('span','fx',t);fx.dataset.text=t;const f=el('span','f');
+  if(cat.theme==='pepero'||cat.theme==='halloween'){const t=cat.sub||cat.name||'';const fx=el('span','fx notranslate',t);fx.translate=false;fx.dataset.text=t;const f=el('span','f');
     if(cat.theme==='pepero'){[...t.toUpperCase()].forEach(ch=>{const sp=el('span','',ch);const c=ch==='S'?'dh':ch==='L'?'dl':'NAY'.includes(ch)?'dp':'';if(c)sp.className=c;f.append(sp)})}else f.textContent=t;
     fx.append(f);h.className='fxh';h.append(fx)}
   else{h.append(document.createTextNode(cat.name||''));if(cat.sub)h.append(el('em','',cat.sub))}
