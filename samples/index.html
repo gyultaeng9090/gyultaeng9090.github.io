@@ -250,13 +250,20 @@ body.halloween:after{content:'';position:fixed;inset:0;pointer-events:none;
 .pepero .cvw{padding:0;background:none;border-radius:10px;box-shadow:0 2px 4px rgba(120,70,60,.10),0 10px 24px rgba(150,90,110,.20)}
 .pepero .cover{border-radius:10px}
 @media (min-width:1181px){.halves .grid.c2{grid-template-columns:repeat(3,1fr);gap:14px}}
+
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
+.rel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;cursor:pointer;display:block;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .2s}
+.rel img.w{grid-column:span 3;aspect-ratio:3/1}
+.rel img:hover{transform:translateY(-2px)}
+.side .lab.after{margin-top:6px}
+@media (max-width:900px){.rel{align-self:stretch}}
 </style>
 </head>
 <body>
 <div id="app"><div class="msg">불러오는 중…</div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true">
   <div class="st"><button class="nav l" id="lbp" aria-label="이전"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10.5 3L5.5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img id="lbi" alt=""><button class="nav r" id="lbr" aria-label="다음"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5.5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-  <div class="side"><button class="x" id="lbx" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="n" id="lbn"></div><h2 id="lbt"></h2><div class="chips" id="lbc"></div><p id="lbd"></p><div class="lab" id="lbl">다른 샘플</div><div class="th" id="lbs"></div></div>
+  <div class="side"><button class="x" id="lbx" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="n" id="lbn"></div><h2 id="lbt"></h2><div class="chips" id="lbc"></div><p id="lbd"></p><div class="lab rl" id="lbrl">연관 샘플</div><div class="rel" id="lbrel"></div><div class="lab" id="lbl">다른 샘플</div><div class="th" id="lbs"></div></div>
 </div>
 <script>
 const $=s=>document.querySelector(s);
@@ -341,6 +348,9 @@ function openLb(list,i,single){lbList=list;cur=(i+list.length)%list.length;const
   $('#lbn').textContent=single?'대표 이미지':(wide?'헤더 ':'')+String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
   $('#lbt').textContent=it.title||'';$('#lbd').textContent=it.desc||'';
   const c=$('#lbc');c.replaceChildren();(it.tags||[]).forEach(t=>c.append(el('span','chip',t)));c.style.display=(it.tags||[]).length?'':'none';
+  const rel=it.link?all.filter(x=>x!==it&&x.link===it.link).sort((a,b)=>(kindOf(a)==='header')-(kindOf(b)==='header')):[];const rb=$('#lbrel');rb.replaceChildren();
+  $('#lbrl').style.display=rb.style.display=rel.length?'':'none';$('#lbl').classList.toggle('after',rel.length>0);
+  rel.forEach(x=>{const w=kindOf(x)==='header',m=el('img',w?'w':'');setImg(m,x.thumb||x.src);m.alt='';m.style.objectPosition=(x.fx??50)+'% '+(x.fy??50)+'%';m.onclick=()=>{const L=all.filter(y=>kindOf(y)===kindOf(x));openLb(L,L.indexOf(x))};rb.append(m)});
   const s=$('#lbs');s.replaceChildren();s.className='th'+(wide?' wide':'');
   $('#lbl').style.display=s.style.display=list.length>1?'':'none';
   $('#lbp').style.display=$('#lbr').style.display=list.length>1?'':'none';
