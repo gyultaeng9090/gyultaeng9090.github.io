@@ -63,6 +63,7 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
 .seg button.on.dk{background:#36363B;color:#ECECEE}
 .seg button.on.pp{background:#FCE8EF;color:#6B4630;box-shadow:0 0 0 1.5px #8A5F45}
 .seg button.on.hw{background:#3C3C3F;color:#F1F0EE}
+.seg button.on.bl{background:#3A3437;color:#F1E9EA;box-shadow:0 0 0 1.5px #9E1C26}
 .seg button.on.ck{background:#F7F1EA;color:#8F8188;box-shadow:0 0 0 1.5px #B3A5AC}
 #theme{grid-template-columns:repeat(3,1fr)}
 .kseg{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;border-radius:10px;background:rgba(111,79,184,.1)}
@@ -163,7 +164,7 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
     <div class="field"><label>설명</label><textarea class="inp" id="cDesc" rows="5" style="height:130px"></textarea></div>
     <div class="field"><label>태그 (이름을 누르면 바꿀 수 있어요)</label><div class="tgl" id="tgl"></div>
       <div class="tgadd"><input class="inp" id="tgNew" placeholder="새 태그 (예: 반신)"><button class="btn y sm" id="tgAdd" style="height:34px">추가</button></div></div>
-    <div class="field"><label>방문자 화면 모드</label><div class="seg" id="theme"><button data-t="light">밝게</button><button data-t="dark" class="dk">어둡게</button><button data-t="pepero" class="pp">빼빼로</button><button data-t="halloween" class="hw">할로윈</button><button data-t="cake" class="ck">케이크</button></div></div>
+    <div class="field"><label>방문자 화면 모드</label><div class="seg" id="theme"><button data-t="light">밝게</button><button data-t="dark" class="dk">어둡게</button><button data-t="pepero" class="pp">빼빼로</button><button data-t="halloween" class="hw">할로윈</button><button data-t="cake" class="ck">케이크</button><button data-t="blood" class="bl">유혈</button></div></div>
     <div class="tog">일반 · 헤더 나눠 보기<button class="sw" id="cSplit" aria-label="일반 헤더 나눠 보기"></button></div>
     <div class="field"><label>대표 이미지 (왼쪽 칸 맨 위)</label><div class="coverbox"><div class="cv" id="cvPrev"></div><div class="bt"><button class="btn y sm" id="cvUp">이미지 올리기</button><button class="btn danger sm" id="cvDel">빼기</button></div></div><input type="file" id="cvFile" accept="image/*" hidden></div>
     <div class="field"><label>예시 이미지 (샘플 칸의 '예시' 탭)</label><div class="coverbox"><div class="cv gv" id="gvPrev"></div><div class="bt"><button class="btn y sm" id="gvUp">이미지 올리기</button><button class="btn danger sm" id="gvDel">빼기</button></div></div><input type="file" id="gvFile" accept="image/*" hidden></div>

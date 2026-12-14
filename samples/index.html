@@ -193,6 +193,36 @@ body.cake{--y:#C9A27E;--p:#A0929A;--ink:#8A7C83;--sub:#968890;--mute:#B5A9AF;--l
 @media (max-height:760px) and (min-width:901px){.cake aside{overflow:auto}.cake aside:before,.cake aside:after{display:none}}
 @media (max-width:900px){.cake aside:before{left:-32px;top:-2px;width:96px;height:26px}.cake aside:after{right:-30px;bottom:-12px;width:96px;height:26px}.cake .wrap{overflow:hidden}}
 
+/* ── 유혈 타입 ── */
+body.blood{--y:#C4303A;--p:#E5DCDD;--ink:#EDE6E7;--sub:#BDB2B4;--mute:#9C9093;--line:rgba(196,48,58,.28);--sb:rgba(196,48,58,.55);--sbt:rgba(255,255,255,.04);
+  background:radial-gradient(ellipse at 85% 0%,rgba(150,24,34,.32),transparent 45%),radial-gradient(ellipse at 0% 100%,rgba(130,20,30,.3),transparent 50%),#3A3437}
+body.blood:before{content:'';position:fixed;pointer-events:none;z-index:0;right:-90px;top:-120px;width:560px;height:560px;background:url(img/bl-splat2.webp) center/contain no-repeat;opacity:.42;transform:rotate(18deg)}
+body.blood:after{content:'';position:fixed;pointer-events:none;z-index:0;left:38%;bottom:-160px;width:420px;height:420px;background:url(img/bl-splat4.webp) center/contain no-repeat;opacity:.26;transform:rotate(-30deg)}
+.blood aside{background:rgba(255,245,246,.09);border-color:rgba(196,48,58,.22);backdrop-filter:blur(14px)}
+.blood .logo{color:#B6A6A9}
+.blood .badge{background:#9E1C26;color:#F6ECEC}.blood .badge.off{background:#4A3F42;color:#BDB2B4}
+.blood h1{color:#F1E9EA}
+.blood h1 em{color:#C4303A}
+.blood .hr{background:rgba(196,48,58,.3)}
+.blood .thumb{background:#463F42;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.blood .card:hover .thumb{box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 1px rgba(196,48,58,.55)}
+.blood .tag{background:rgba(255,255,255,.05);border-color:rgba(196,48,58,.3);color:#D9CFD1}
+.blood .tag:hover{background:rgba(196,48,58,.12)}
+.blood .tag.on,.blood .seg button.on{background:#9E1C26;border-color:#9E1C26;color:#F6ECEC}
+.blood .seg{border-color:rgba(196,48,58,.3)}
+.blood .chip{background:rgba(196,48,58,.18);color:#F0C9CC}
+.blood .lb{background:rgba(48,42,45,.6)}
+.blood .side{background:rgba(62,55,58,.95);border-color:rgba(196,48,58,.2)}
+.blood .side .lab{border-color:rgba(196,48,58,.3)}
+.blood .th img.on{outline-color:#C4303A}
+.blood .nav{box-shadow:inset 0 0 0 1px rgba(196,48,58,.45)}
+.blood .wrap{position:relative;z-index:1}
+.blood .wrap:after{content:'';position:absolute;pointer-events:none;z-index:3;right:-40px;top:-60px;width:300px;height:300px;background:url(img/bl-splat1.webp) center/contain no-repeat;opacity:.4;transform:rotate(-12deg)}
+.blood aside:after{content:'';position:absolute;pointer-events:none;left:-50px;bottom:-40px;width:280px;height:280px;background:url(img/bl-splat3.webp) center/contain no-repeat;opacity:.28;transform:rotate(40deg);z-index:0}
+.blood aside>*{position:relative;z-index:1}
+@media (max-width:900px){.blood .wrap:after{width:200px;height:200px;right:-30px;top:-40px}}
+@media (max-width:900px){body.blood:before{width:360px;height:360px;right:-80px;top:-90px}body.blood:after{display:none}}
+
 /* ── 할로윈 타입 ── */
 body.halloween{--y:#E9DFA8;--p:#F1F0EE;--ink:#F1F0EE;--sub:#CFCDCA;--mute:#A09E9B;--line:rgba(255,255,255,.18);--sb:rgba(255,255,255,.3);--sbt:rgba(255,255,255,.06);
   background:radial-gradient(circle at 95% 6%,rgba(236,228,176,.6) 0,rgba(236,228,176,.42) 6.5%,rgba(236,228,176,.12) 9%,transparent 20%),radial-gradient(circle at 88% 90%,rgba(255,255,255,.07),transparent 40%),#3C3C3F}
@@ -314,7 +344,7 @@ body.halloween:after{content:'';position:fixed;inset:0;pointer-events:none;
 <script>
 const $=s=>document.querySelector(s);
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
-const THEMES=['dark','pepero','halloween','cake'];
+const THEMES=['dark','pepero','halloween','cake','blood'];
 const setBw=()=>{const d=window.devicePixelRatio||1;document.documentElement.style.setProperty('--bw',(Math.max(1,Math.round(2*d))/d)+'px')};setBw();addEventListener('resize',setBw);
 const OWNER=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]:'gyultaeng9780',REPO=OWNER+'.github.io';
 const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/samples/';
@@ -335,7 +365,7 @@ async function load(){
   try{data=await getData()}catch(e){app.innerHTML='<div class="msg">샘플을 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>';return}
   cat=(data.categories||[]).find(c=>c.key===key);
   if(!cat){app.innerHTML='<div class="msg">링크를 다시 확인해 주세요.</div>';return}
-  THEMES.forEach(t=>document.body.classList.toggle(t,cat.theme===t));document.body.classList.toggle('split',!!cat.split);
+  THEMES.forEach(t=>document.body.classList.toggle(t,cat.theme===t||(t==='dark'&&cat.theme==='blood')));document.body.classList.toggle('split',!!cat.split);
   document.title=(cat.name||'')+' 커미션 샘플 · 귤탱';
   all=(data.items||[]).filter(i=>i.cat===cat.id).sort((a,b)=>a.order-b.order);
   const wrap=el('div','wrap'),aside=el('aside');
