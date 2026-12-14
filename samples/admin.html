@@ -128,6 +128,7 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
 @media (max-width:540px){.grid{grid-template-columns:minmax(0,1fr)}}
 .lk i{font-style:normal;display:block;transform:translateY(.6px)}
 .lk{position:absolute;right:8px;top:8px;height:24px;padding:0 10px;border:0;border-radius:99px;background:var(--lc);color:#fff;font:700 12px/1 Pretendard,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.coverbox .cv.gv{aspect-ratio:3/4;background-size:contain;background-color:rgba(255,255,255,.85)}
 </style>
 </head>
 <body>
@@ -163,10 +164,14 @@ textarea.inp{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
     <div class="field"><label>방문자 화면 모드</label><div class="seg" id="theme"><button data-t="light">밝게</button><button data-t="dark" class="dk">어둡게</button><button data-t="pepero" class="pp">빼빼로</button><button data-t="halloween" class="hw">할로윈</button></div></div>
     <div class="tog">일반 · 헤더 나눠 보기<button class="sw" id="cSplit" aria-label="일반 헤더 나눠 보기"></button></div>
     <div class="field"><label>대표 이미지 (왼쪽 칸 맨 위)</label><div class="coverbox"><div class="cv" id="cvPrev"></div><div class="bt"><button class="btn y sm" id="cvUp">이미지 올리기</button><button class="btn danger sm" id="cvDel">빼기</button></div></div><input type="file" id="cvFile" accept="image/*" hidden></div>
+    <div class="field"><label>예시 이미지 (샘플 칸의 '예시' 탭)</label><div class="coverbox"><div class="cv gv" id="gvPrev"></div><div class="bt"><button class="btn y sm" id="gvUp">이미지 올리기</button><button class="btn danger sm" id="gvDel">빼기</button></div></div><input type="file" id="gvFile" accept="image/*" hidden></div>
     <div class="tog">신청 가능 표시<button class="sw" id="cOpen" aria-label="신청 가능"></button></div>
     <div class="hr"></div>
     <div class="field"><label>방문자용 링크</label>
       <div class="linkbox"><input class="inp" id="cLink" readonly><button class="btn y sm" id="copy" style="height:38px">복사</button></div>
+    </div>
+    <div class="field" id="gLinkF"><label>예시 바로가기 링크</label>
+      <div class="linkbox"><input class="inp" id="gLink" readonly><button class="btn y sm" id="gcopy" style="height:38px">복사</button></div>
     </div>
     <div class="field"><label>링크 주소 끝부분 (바꾸면 예전 링크는 안 열려요)</label><input class="inp" id="cKey"></div>
     <button class="btn danger" id="delCat">이 카테고리 삭제</button>
@@ -252,13 +257,13 @@ function renderCat(){
   $('#cName').value=c.name||'';$('#cSub').value=c.sub||'';$('#cDesc').value=c.desc||'';$('#cKey').value=c.key||'';
   $('#cOpen').classList.toggle('on',!!c.open);
   document.querySelectorAll('#theme button').forEach(b=>b.classList.toggle('on',(c.theme||'light')===b.dataset.t));
-  $('#cSplit').classList.toggle('on',!!c.split);renderCover();
-  $('#cLink').value=siteBase()+encodeURIComponent(c.key);
+  $('#cSplit').classList.toggle('on',!!c.split);renderCover();renderGuide();
+  $('#cLink').value=siteBase()+encodeURIComponent(c.key);$('#gLink').value=siteBase()+encodeURIComponent(c.key)+'#guide';
   renderTags();renderGrid();
 }
 const bind=(s,k,after)=>$(s).addEventListener('input',e=>{const c=cat();if(!c)return;c[k]=e.target.value;if(after)after();setDirty()});
 bind('#cName','name',renderCats);bind('#cSub','sub');bind('#cDesc','desc');
-bind('#cKey','key',()=>{const c=cat();c.key=c.key.replace(/[^a-zA-Z0-9_-]/g,'');$('#cKey').value=c.key;$('#cLink').value=siteBase()+c.key});
+bind('#cKey','key',()=>{const c=cat();c.key=c.key.replace(/[^a-zA-Z0-9_-]/g,'');$('#cKey').value=c.key;$('#cLink').value=siteBase()+c.key;$('#gLink').value=siteBase()+c.key+'#guide'});
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{const c=cat();if(!c)return;c.theme=b.dataset.t;document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));setDirty()});
 $('#cSplit').onclick=()=>{const c=cat();c.split=!c.split;$('#cSplit').classList.toggle('on',c.split);renderGrid();setDirty()};
 function renderCover(){const c=cat(),v=$('#cvPrev'),u=c._coverPreview||imgUrl(c.cover);v.style.backgroundImage=u?`url("${u}")`:'';v.textContent=u?'':'없음';$('#cvDel').disabled=!u;$('#cvUp').textContent=u?'이미지 바꾸기':'이미지 올리기'}
@@ -272,6 +277,18 @@ $('#cvFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
     const vb=await mkThumb(f,1800,.88);let vs='';if(vb){vs=src.replace(/\.[a-z]+$/,'').replace('img/','img/v-')+'.'+vb.ext;if(!DEMO)await gh('/contents/'+DIR+'/'+vs,{method:'PUT',body:JSON.stringify({message:'대표 보기용 그림 추가',content:vb.b64})})}
     if(old)pendingDel.push(old);if(c.coverThumb)pendingDel.push(c.coverThumb);if(c.coverView)pendingDel.push(c.coverView);c.cover=src;c.coverThumb=ts;c.coverView=vs}catch(err){toast('올리지 못했어요: '+err.message);delete c._coverPreview;renderCover()}
   uploading--;setDirty()};
+
+function renderGuide(){const c=cat(),v=$('#gvPrev'),u=c._guidePreview||imgUrl(c.guideView||c.guide);v.style.backgroundImage=u?`url("${u}")`:'';v.textContent=u?'':'없음';$('#gvDel').disabled=!u;$('#gvUp').textContent=u?'이미지 바꾸기':'이미지 올리기';$('#gLinkF').style.display=u?'':'none'}
+$('#gvUp').onclick=()=>$('#gvFile').click();
+$('#gvDel').onclick=()=>{const c=cat();if(!confirm('예시 이미지를 뺄까요?'))return;if(c.guide)pendingDel.push(c.guide);if(c.guideView)pendingDel.push(c.guideView);c.guide='';c.guideView='';delete c._guidePreview;renderGuide();setDirty()};
+$('#gvFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const c=cat();
+  const old=c.guide,oldV=c.guideView;c._guidePreview=URL.createObjectURL(f);renderGuide();uploading++;setDirty();
+  try{const {b64,ext}=await prep(f);const src='img/guide-'+Date.now().toString(36)+rid(4)+'.'+ext;
+    if(!DEMO)await gh('/contents/'+DIR+'/'+src,{method:'PUT',body:JSON.stringify({message:'예시 이미지 올리기',content:b64})});
+    const vb=await mkThumb(f,2400,.9);let vs='';if(vb){vs=src.replace(/\.[a-z]+$/,'').replace('img/','img/v-')+'.'+vb.ext;if(!DEMO)await gh('/contents/'+DIR+'/'+vs,{method:'PUT',body:JSON.stringify({message:'예시 보기용 그림 추가',content:vb.b64})})}
+    if(old)pendingDel.push(old);if(oldV)pendingDel.push(oldV);c.guide=src;c.guideView=vs}catch(err){toast('올리지 못했어요: '+err.message);delete c._guidePreview;renderGuide()}
+  uploading--;setDirty()};
+$('#gcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#gLink').value);toast('예시 링크를 복사했어요')}catch(e){$('#gLink').select();toast('링크를 길게 눌러 복사해 주세요')}};
 $('#cOpen').onclick=()=>{const c=cat();c.open=!c.open;$('#cOpen').classList.toggle('on',c.open);setDirty()};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cLink').value);toast('링크를 복사했어요')}catch(e){$('#cLink').select();toast('링크를 길게 눌러 복사해 주세요')}};
 $('#delCat').onclick=()=>{const c=cat();const n=data.items.filter(i=>i.cat===c.id).length;
