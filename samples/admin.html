@@ -298,7 +298,7 @@ $('#gcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#gLink'
 $('#cOpen').onclick=()=>{const c=cat();c.open=!c.open;$('#cOpen').classList.toggle('on',c.open);setDirty()};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cLink').value);toast('링크를 복사했어요')}catch(e){$('#cLink').select();toast('링크를 길게 눌러 복사해 주세요')}};
 $('#delCat').onclick=()=>{const c=cat();const n=data.items.filter(i=>i.cat===c.id).length;
-  if(!confirm(`'${c.name}' 카테고리를 지울까요?`+(n?`\n안에 있는 그림 ${n}점도 함께 지워져요.`:'')))return;
+  if(!confirm(`'${c.name}' 카테고리를 지울까요?`+(n?`\n안에 있는 그림 ${n}장도 함께 지워져요.`:'')))return;
   data.items.filter(i=>i.cat===c.id).forEach(i=>{pendingDel.push(i.src);if(i.thumb)pendingDel.push(i.thumb);if(i.view)pendingDel.push(i.view)});
   data.items=data.items.filter(i=>i.cat!==c.id);data.categories=data.categories.filter(x=>x!==c);
   curCat=data.categories[0]?.id||null;renderCats();renderCat();setDirty()};
@@ -342,7 +342,7 @@ function linkNo(g){const ids=[];catItems().forEach(x=>{if(x.link&&!ids.includes(
 function renderGrid(){
   const list=catItems(),g=$('#grid');g.replaceChildren();views={};
   [...sel].forEach(id=>{if(!list.some(x=>x.id===id))sel.delete(id)});
-  const t=$('#gTitle');t.textContent=(cat().name||'')+' 그림';t.append(el('span','',list.length+'점 · 그림을 끌어 위치 조정 · 아래 막대로 확대 · 카드를 끌어 순서 변경'));
+  const t=$('#gTitle');t.textContent=(cat().name||'')+' 그림';t.append(el('span','',list.length+'장 · 그림을 끌어 위치 조정 · 아래 막대로 확대 · 카드를 끌어 순서 변경'));
   renderSelBar();
   if(!list.length){g.append(el('div','empty','아직 그림이 없어요. 오른쪽 위 ‘그림 추가’로 올려 주세요.'));return}
   list.forEach((it,idx)=>{

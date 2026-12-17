@@ -353,6 +353,12 @@ body.halloween:after{content:'';position:fixed;inset:0;pointer-events:none;
 .gimg img{width:100%;height:auto;display:block;border-radius:10px;background:#fff;cursor:zoom-in;box-shadow:0 3px 8px rgba(80,60,120,.10),0 16px 36px rgba(80,60,120,.16)}
 .pepero .gimg img{box-shadow:0 3px 8px rgba(120,70,60,.12),0 18px 40px rgba(170,110,140,.26)}
 .halloween .gimg img,.dark .gimg img{box-shadow:0 3px 8px rgba(0,0,0,.3),0 18px 40px rgba(0,0,0,.45)}
+/* 화살표·닫기 버튼 (전 테마 공통) */
+.lb .nav{width:56px!important;height:56px!important;margin-top:-28px!important;border-radius:50%;background:transparent!important;color:#fff!important;box-shadow:none!important;border:0!important;filter:drop-shadow(0 2px 4px rgba(20,15,30,.45))}
+.lb .nav svg{width:30px;height:30px}.lb .nav path{stroke-width:2.4}
+.lb .x{width:40px!important;height:40px!important;background:transparent!important;box-shadow:none!important}
+.lb .x svg{width:20px;height:20px}.lb .x path{stroke-width:2.2}
+@media (max-width:900px){.lb .nav{width:48px!important;height:48px!important;margin-top:-24px!important}.lb .nav svg{width:26px;height:26px}.lb .nav{filter:drop-shadow(0 1px 2px rgba(20,15,30,.6)) drop-shadow(0 0 6px rgba(20,15,30,.4))}}
 </style>
 </head>
 <body>
@@ -402,8 +408,8 @@ async function load(){
   if(cat.desc)aside.append(el('p','desc',cat.desc));
   aside.append(el('div','hr'));
   const addRow=(a,b)=>{const r=el('div','row');r.append(el('span','',a),el('b','',b));aside.append(r)};
-  if(cat.split){addRow('일반 샘플',all.filter(i=>kindOf(i)==='normal').length+'점');addRow('헤더 샘플',all.filter(i=>kindOf(i)==='header').length+'점')}
-  else addRow('샘플 수',all.length+'점');
+  if(cat.split){addRow('일반 샘플',all.filter(i=>kindOf(i)==='normal').length+'장');addRow('헤더 샘플',all.filter(i=>kindOf(i)==='header').length+'장')}
+  else addRow('샘플 수',all.length+'장');
   if(data.updated)addRow('마지막 갱신',data.updated);
   const right=el('div','right'),bar=el('div','bar');
   if(!cat.guide&&sec==='guide')sec='all';
@@ -441,7 +447,7 @@ function drawBody(){
   if(sec==='normal'){body.append(grid(N,false,'c3'));return}
   if(sec==='header'){body.append(grid(H,true,'c2'));return}
   const hv=el('div','halves');
-  [['일반 샘플',N,false,'c2'],['헤더 샘플',H,true,'c1']].forEach(([t,l,w,c])=>{const hf=el('div','half'),h3=el('h3',null,t);h3.append(el('small','',l.length+'점'));hf.append(h3,grid(l,w,c));hv.append(hf)});
+  [['일반 샘플',N,false,'c2'],['헤더 샘플',H,true,'c1']].forEach(([t,l,w,c])=>{const hf=el('div','half'),h3=el('h3',null,t);h3.append(el('small','',l.length+'장'));hf.append(h3,grid(l,w,c));hv.append(hf)});
   body.append(hv);
 }
 function openLb(list,i,single){lbList=list;cur=(i+list.length)%list.length;const it=list[cur];const wide=kindOf(it)==='header';
