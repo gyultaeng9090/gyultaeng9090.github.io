@@ -2154,11 +2154,12 @@
    "src": "img/mxr88dk2d5qg.png",
    "title": "",
    "desc": "",
-   "fx": 44,
-   "fy": 55,
+   "fx": 65,
+   "fy": 54,
    "order": 3,
    "thumb": "img/t-mxr88dk2d5qg.webp",
-   "view": "img/v-mxr88dk2d5qg.webp"
+   "view": "img/v-mxr88dk2d5qg.webp",
+   "zoom": 1.4
   },
   {
    "id": "mxr88mk86o24",
@@ -2167,11 +2168,12 @@
    "src": "img/mxr88mk86o24.png",
    "title": "",
    "desc": "",
-   "fx": 46,
-   "fy": 65,
+   "fx": 72,
+   "fy": 50,
    "order": 2,
    "thumb": "img/t-mxr88mk86o24.webp",
-   "view": "img/v-mxr88mk86o24.webp"
+   "view": "img/v-mxr88mk86o24.webp",
+   "zoom": 1.2
   },
   {
    "id": "mxr8a416ls21",
