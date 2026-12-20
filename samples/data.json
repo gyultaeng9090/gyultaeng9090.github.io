@@ -2200,6 +2200,24 @@
    "order": 3,
    "thumb": "img/t-mxrnmip9uvxz.webp",
    "view": "img/v-mxrnmip9uvxz.webp"
+  },
+  {
+   "id": "mxvs9mpxykl2",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxvs9mpxykl2.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 30,
+   "thumb": "img/t-mxvs9mpxykl2.webp",
+   "view": "img/v-mxvs9mpxykl2.webp",
+   "tags": [
+    "흉상",
+    "얇은선",
+    "거친느낌"
+   ]
   }
  ]
 }
