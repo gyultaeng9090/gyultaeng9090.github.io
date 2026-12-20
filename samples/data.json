@@ -5,7 +5,7 @@
    "id": "rough",
    "name": "러프타입",
    "sub": " (포인트컬러+2)",
-   "desc": "",
+   "desc": "샘플샷으로 캡쳐해두었기에 보이는 부분이 한정적일 수 있습니다!",
    "open": true,
    "theme": "light",
    "split": false,
@@ -114,9 +114,7 @@
    "order": 1,
    "tags": [
     "단색추가",
-    "흉상",
-    "깔끔",
-    "얇은선"
+    "흉상"
    ],
    "thumb": "img/t-mxm6laqfff6l.webp",
    "view": "img/v-mxm6laqfff6l.webp"
@@ -153,7 +151,6 @@
    "order": 3,
    "tags": [
     "흉상",
-    "얇은선",
     "깔끔"
    ],
    "thumb": "img/t-mxm6mwjqz0hz.webp",
@@ -172,8 +169,7 @@
    "tags": [
     "반신",
     "단색추가",
-    "깔끔",
-    "얇은선"
+    "깔끔"
    ],
    "thumb": "img/t-mxm6p2x0992x.webp",
    "view": "img/v-mxm6p2x0992x.webp"
@@ -331,7 +327,10 @@
    "fy": 57,
    "order": 0,
    "thumb": "img/t-mxm6vle6o1qg.webp",
-   "view": "img/v-mxm6vle6o1qg.webp"
+   "view": "img/v-mxm6vle6o1qg.webp",
+   "tags": [
+    "흉상"
+   ]
   },
   {
    "id": "mxm6vnfizppw",
@@ -381,7 +380,11 @@
    "fy": 50,
    "order": 15,
    "thumb": "img/t-mxm6vsy5q9kt.webp",
-   "view": "img/v-mxm6vsy5q9kt.webp"
+   "view": "img/v-mxm6vsy5q9kt.webp",
+   "tags": [
+    "흉상",
+    "단색추가"
+   ]
   },
   {
    "id": "mxm6z496rrds",
