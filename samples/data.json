@@ -20,7 +20,9 @@
     "깔끔",
     "거친느낌",
     "허벅지",
-    "허리"
+    "허리",
+    "흑백추가",
+    "중간선"
    ],
    "cover": "img/cover-mxm6izmf6xsk.png",
    "key": "gyultaengrough",
@@ -2563,7 +2565,13 @@
    "fy": 50,
    "order": 31,
    "thumb": "img/t-mxyz2lowihwp.webp",
-   "view": "img/v-mxyz2lowihwp.webp"
+   "view": "img/v-mxyz2lowihwp.webp",
+   "tags": [
+    "흉상",
+    "흑백추가",
+    "깔끔",
+    "중간선"
+   ]
   }
  ]
 }
