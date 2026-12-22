@@ -2551,6 +2551,19 @@
     "몬스터or펫",
     "마스코트"
    ]
+  },
+  {
+   "id": "mxyz2lowihwp",
+   "cat": "rough",
+   "kind": "normal",
+   "src": "img/mxyz2lowihwp.png",
+   "title": "",
+   "desc": "",
+   "fx": 50,
+   "fy": 50,
+   "order": 31,
+   "thumb": "img/t-mxyz2lowihwp.webp",
+   "view": "img/v-mxyz2lowihwp.webp"
   }
  ]
 }
