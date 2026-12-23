@@ -2271,7 +2271,7 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 2,
+   "order": 4,
    "thumb": "img/t-mxxzl009gkcq.webp",
    "view": "img/v-mxxzl009gkcq.webp",
    "tags": [
@@ -2303,7 +2303,7 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 3,
+   "order": 5,
    "thumb": "img/t-mxxzlk0mipdv.webp",
    "view": "img/v-mxxzlk0mipdv.webp",
    "tags": [
@@ -2320,7 +2320,7 @@
    "desc": "",
    "fx": 53,
    "fy": 48,
-   "order": 4,
+   "order": 6,
    "thumb": "img/t-mxxzloy87cw2.webp",
    "view": "img/v-mxxzloy87cw2.webp",
    "tags": [
@@ -2336,7 +2336,7 @@
    "desc": "",
    "fx": 61,
    "fy": 51,
-   "order": 5,
+   "order": 7,
    "thumb": "img/t-mxxzm2d06fpn.webp",
    "view": "img/v-mxxzm2d06fpn.webp",
    "tags": [
@@ -2352,7 +2352,7 @@
    "desc": "",
    "fx": 60,
    "fy": 51,
-   "order": 6,
+   "order": 8,
    "thumb": "img/t-mxxzm89bhykl.webp",
    "view": "img/v-mxxzm89bhykl.webp",
    "tags": [
@@ -2368,7 +2368,7 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 10,
+   "order": 12,
    "thumb": "img/t-mxxzn2pj2xal.webp",
    "view": "img/v-mxxzn2pj2xal.webp",
    "tags": [
@@ -2384,7 +2384,7 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 11,
+   "order": 13,
    "thumb": "img/t-mxxzna0u322v.webp",
    "view": "img/v-mxxzna0u322v.webp",
    "tags": [
@@ -2400,7 +2400,7 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 12,
+   "order": 14,
    "thumb": "img/t-mxxznf9rqzwh.webp",
    "view": "img/v-mxxznf9rqzwh.webp",
    "tags": [
@@ -2416,7 +2416,7 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 13,
+   "order": 15,
    "thumb": "img/t-mxxznk9dxi44.webp",
    "view": "img/v-mxxznk9dxi44.webp",
    "tags": [
@@ -2432,7 +2432,7 @@
    "desc": "",
    "fx": 40,
    "fy": 32,
-   "order": 18,
+   "order": 20,
    "thumb": "img/t-mxxznpwn8zty.webp",
    "view": "img/v-mxxznpwn8zty.webp",
    "tags": [
@@ -2448,7 +2448,7 @@
    "desc": "",
    "fx": 49,
    "fy": 53,
-   "order": 7,
+   "order": 9,
    "thumb": "img/t-mxxzntqg21l1.webp",
    "view": "img/v-mxxzntqg21l1.webp",
    "tags": [
@@ -2464,7 +2464,7 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 14,
+   "order": 16,
    "thumb": "img/t-mxxzny4clkyu.webp",
    "view": "img/v-mxxzny4clkyu.webp",
    "tags": [
@@ -2480,7 +2480,7 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 15,
+   "order": 17,
    "thumb": "img/t-mxxzo1kmlzt7.webp",
    "view": "img/v-mxxzo1kmlzt7.webp",
    "tags": [
@@ -2496,7 +2496,7 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 16,
+   "order": 18,
    "thumb": "img/t-mxxzo4utcxb1.webp",
    "view": "img/v-mxxzo4utcxb1.webp",
    "tags": [
@@ -2512,7 +2512,7 @@
    "desc": "",
    "fx": 50,
    "fy": 50,
-   "order": 17,
+   "order": 19,
    "thumb": "img/t-mxxzo9ijvart.webp",
    "view": "img/v-mxxzo9ijvart.webp",
    "tags": [
@@ -2529,7 +2529,7 @@
    "desc": "",
    "fx": 49,
    "fy": 58,
-   "order": 8,
+   "order": 10,
    "thumb": "img/t-mxxzof41kede.webp",
    "view": "img/v-mxxzof41kede.webp",
    "tags": [
@@ -2546,7 +2546,7 @@
    "desc": "",
    "fx": 54,
    "fy": 66,
-   "order": 9,
+   "order": 11,
    "thumb": "img/t-mxy03ltl55di.webp",
    "view": "img/v-mxy03ltl55di.webp",
    "tags": [
@@ -2571,6 +2571,38 @@
     "흑백추가",
     "깔끔",
     "중간선"
+   ]
+  },
+  {
+   "id": "my0h8l6d6dp9",
+   "cat": "c6o0urx",
+   "kind": "normal",
+   "src": "img/my0h8l6d6dp9.png",
+   "title": "",
+   "desc": "",
+   "fx": 51,
+   "fy": 61,
+   "order": 2,
+   "thumb": "img/t-my0h8l6d6dp9.webp",
+   "view": "img/v-my0h8l6d6dp9.webp",
+   "tags": [
+    "몬스터or펫"
+   ]
+  },
+  {
+   "id": "my0h8qzrf3x9",
+   "cat": "c6o0urx",
+   "kind": "normal",
+   "src": "img/my0h8qzrf3x9.png",
+   "title": "",
+   "desc": "",
+   "fx": 44,
+   "fy": 74,
+   "order": 3,
+   "thumb": "img/t-my0h8qzrf3x9.webp",
+   "view": "img/v-my0h8qzrf3x9.webp",
+   "tags": [
+    "몬스터or펫"
    ]
   }
  ]
